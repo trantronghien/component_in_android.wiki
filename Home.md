@@ -1,4 +1,4 @@
-# LayoutInflate là gì ?
+# 1.  LayoutInflate là gì ?
 LayoutInflate là một component căn bản trên Android. LayoutInflate làm công việc chuyển mã từ một file layout xml lên view.
 
 ## dùng như thế nào ?
@@ -16,5 +16,20 @@ Tham số đầu tiên resource trỏ đến layout muốn inflate vào view, Th
 * why ?
 Nếu view root null, ứng dụng bị crash.
 Nếu view root chưa được attach, view con cũng sẽ không được attach vào root
-Thuộc tính của cha không được quan tâm dẫn đến toàn bộ thuộc tính của root trong item con bị bỏ qua, layout bị dựng sai với mong muốn.
+Thuộc tính của cha không được quan tâm dẫn đến toàn bộ thuộc tính của root trong item con bị bỏ qua, layout bị dựng sai với mong muốn.</br>
 [link tham khảo](https://viblo.asia/cuasodayleo/posts/73KbvZnQvmWB)
+
+# 2. View và Group View là gì ?
+**view là** các thành phần giao diện khác như nút bấm, các nhãn, các ô nhập liệu, checkbox, radio button .
+ view nhóm lại với nhau thành một **ViewGroup** , mỗi group view cũng đc coi là 1 View </br>
+
+## **Một số loại Group View**
+```
+* LinearLayout
+* AbsoluteLayout
+* TableLayout
+* RelativeLayout
+* FrameLayout
+* ScrollView
+```
+
