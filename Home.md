@@ -32,4 +32,5 @@ Thuộc tính của cha không được quan tâm dẫn đến toàn bộ thuộ
 * FrameLayout
 * ScrollView
 ```
-
+### Mô phỏng View
+![classview](https://cloud.githubusercontent.com/assets/13708331/17592985/91bb64ac-600e-11e6-8e11-8a0e2268f5e4.png)
