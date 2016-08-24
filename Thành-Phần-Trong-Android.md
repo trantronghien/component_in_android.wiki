@@ -128,6 +128,56 @@ là 1 thành phần không thể thiếu trong Intent Thông thường thì bund
 
  [Parcelable](https://github.com/trantronghienit/Parcelable-Serializable-trong-Java-Androi)
 
+=================================================================================================
+# 6.BroadcastReceiver ?
+ Android BroadcastReceiver là một thành phần nơi bạn có thể đăng ký sự kiện của hệ thống (system) hay ứng dụng (application) chúng ta sẽ nhận được thông báo về các sự kiện một khi đã đăng ký.
+Ví dụ về việc phát tin bắt nguồn từ hệ thống có thể kể ra như thông báo pin yếu. 
+## Tại Sao Phải Sử dụng BroadcastReceiver ?
+Nghe và nhận Mọi hoạt động của hệ thống android , tương tác từ ứng dụng này sang ứng dụng khác .
+
+## Use 
+### * Có 2 cách để đăng ký Android broadcast receiver.
+* Một là phương thức tĩnh khi đăng ký broadcast receiver trong ứng dụng thông qua file AndroidManifest.xml.
+đăng ký tĩnh được sử dụng để định rõ sự kiện (event) mà receiver nên phản ứng lại . Chính vì thế mỗi lần sự kiện này (MyBroadcast) xảy ra  method onReceive() của MyBroadcastReceiver sẽ được gọi .
+Khi method onReceive() kết thúc, BroadcastReceiver của bạn sẽ bị hủy.
+
+Một vài sự kiện cần có PERMISSIONS (cho phép)
+ * vd:
+```
+<action android:name="android.intent.action.PHONE_STATE" />
+<uses-permission android:name="android.permission.READ_PHONE_STATE" />
+```
+* Hai là phương thức động để đăng ký broadcast receiver thông qua việc sử dụng method >
+ * Context.registerReceiver() đăng ký 
+ * Context.unregisterReceiver() gỡ đăng ký 
+
+* Chúng ta phải hết sức cẩn thận khi tạo ra các broadcast receiver động. Nếu quên việc gỡ đăng ký broadcast receiver, hệ thống sẽ thông báo lỗi lộ (leaked) broadcast receiver.
+
+### Sử dụng Intent để __gửi và Nhận broadcast__
+```
+------------- gửi ---------------
+Intent intent = new Intent();
+intent.setAction("MyBroadcast");
+intent.putExtra("value", 1000);
+sendBroadcast(intent);
+-------------- Nhận ------------------
+Bundle extras = intent.getExtras();
+if (extras != null) {
+   if(extras.containsKey("value")){
+      String value=extras.get("value");
+   }
+}
+```
+__Các Intent trong Broadcast receiver và Activity có khác nhau không ?__
+tất nhiên là có Intent Trong Broadcast receiver dùng để broadcasting sẽ __chạy ở background__
+
+### Security Broadcast receivers :
+* Hãy cho broadcast receiver không dùng được với các application ngoài (external) sử dụng android:export=”false. Nếu không thì các application khác có thể lạm dụng chúng.
+* Hãy chắc chắn rằng các broadcast mà bạn gửi không nhận được từ các application khác. Hãy chỉ định hạn chế (limitation) để broadcast chỉ có thể nhận trong application của bạn.
+* Cũng giống như thế khi đăng ký một receiver, hãy chắc chắn rằng bạn không nhận các broadcast của các applications khác.
+
+
+
 
 
 
