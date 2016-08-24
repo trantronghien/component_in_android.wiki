@@ -130,13 +130,19 @@ là 1 thành phần không thể thiếu trong Intent Thông thường thì bund
 
 =================================================================================================
 # 6.BroadcastReceiver ?
+
  Android BroadcastReceiver là một thành phần nơi bạn có thể đăng ký sự kiện của hệ thống (system) hay ứng dụng (application) chúng ta sẽ nhận được thông báo về các sự kiện một khi đã đăng ký.
 Ví dụ về việc phát tin bắt nguồn từ hệ thống có thể kể ra như thông báo pin yếu. 
+![broadcast receiver](https://cloud.githubusercontent.com/assets/13708331/17920625/da38f91a-69ff-11e6-81c4-ba7701ec91f6.png)
+
 ## Tại Sao Phải Sử dụng BroadcastReceiver ?
 Nghe và nhận Mọi hoạt động của hệ thống android , tương tác từ ứng dụng này sang ứng dụng khác .
 
 ## Use 
 ### * Có 2 cách để đăng ký Android broadcast receiver.
+
+![onreceice](https://cloud.githubusercontent.com/assets/13708331/17920635/e7f96a12-69ff-11e6-8dc3-31e348f9865d.jpg)
+
 * Một là phương thức tĩnh khi đăng ký broadcast receiver trong ứng dụng thông qua file AndroidManifest.xml.
 đăng ký tĩnh được sử dụng để định rõ sự kiện (event) mà receiver nên phản ứng lại . Chính vì thế mỗi lần sự kiện này (MyBroadcast) xảy ra  method onReceive() của MyBroadcastReceiver sẽ được gọi .
 Khi method onReceive() kết thúc, BroadcastReceiver của bạn sẽ bị hủy.
