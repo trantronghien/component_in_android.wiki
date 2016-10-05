@@ -1,4 +1,34 @@
-# 1. Context là gì . 
+# Activity ?
+
++ Nói Nôm na giống như 1 màn hình xử lý trong Ứng dụng , và muốn một activity đc gọi thì phải khai báo trong Manifest.
++ Activity Stack hoạt động theo cơ chế LIFO ( Vào sau ra trước).
+
+### Activity Stack ?
+
++ Mỗi một Activity mới được mở lên nó sẽ ở bên trên Activity cũ. Đó là lý do chúng ta vào nhiều activity cùng lúc chúng ta bấm back chúng lại trở về activity cũ đây là 1 lỗi khó chịu trong lập trình để khắc phục bằng Cách setFlags cho intent
+
+```
+intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+```
+![activity stack](https://cloud.githubusercontent.com/assets/13708331/19109847/5f4b31d0-8b21-11e6-996d-6a834467f342.png)
+
+### Tasks là gì?
+Task là khả năng  thực hiện một công việc nào đó giữa các Ứng dụng với nhau, cụ thể là các Activity
+
+
+![task](https://cloud.githubusercontent.com/assets/13708331/19110270/3bb2cac4-8b23-11e6-9ed8-bbcf911f9252.png)
+
+==> sự khác nhau giữa getApplicationContext() , getBaseContext() , getContext() là:
+
++ getApplicationContext(): Trả về context cho tất cả các Activity chạy trong ứng dụng.
++ getBaseContext(): Nếu bạn muốn truy cập vào context từ một context khác trong ứng dụng mà bạn có thể thì sử dụng 
++ getContext(): Trả lại context chỉ hiện tại của Activity chạy.
++ getApplication(): chỉ dùng được trên lớp Activity và trong các lớp services, trong khi  getApplicationContext() được khai báo trong lớp Context.
+
+==> mặc dù getApplicationContext() và getApplication() đều dùng được trong services nhưng không nên gọi getApplicationContext() trong services [link](http://stackoverflow.com/questions/5018545/getapplication-vs-getapplicationcontext)
+
+-------------------------------------------------------------------------------------------------------------------
+## 1a. Context là gì . 
 Là một lớp cơ bản **chứa** hầu hết thông tin **về môi trường ứng dụng của android**, có nghĩa là mọi thao tác, tương tác với hệ điều hành điều phải qua lớp này.
 Nó cung cấp cho những lớp khác các phương thức để tương tác với hệ thống Android.
 Nó cho phép **truy cập tới các nguồn tài nguyên** (resources) đã được định nghĩa và các lớp khác. Ví dụ như nó có thể khởi tạo và chạy các activities, các broadcast và các intents,… Chúng ta coi như Context là một lớp ở mức ứng dụng (Application level- liên quan tới hệ thống).
