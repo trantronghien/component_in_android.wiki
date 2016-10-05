@@ -32,6 +32,18 @@ Task là khả năng  thực hiện một công việc nào đó giữa các Ứ
 Là một lớp cơ bản **chứa** hầu hết thông tin **về môi trường ứng dụng của android**, có nghĩa là mọi thao tác, tương tác với hệ điều hành điều phải qua lớp này.
 Nó cung cấp cho những lớp khác các phương thức để tương tác với hệ thống Android.
 Nó cho phép **truy cập tới các nguồn tài nguyên** (resources) đã được định nghĩa và các lớp khác. Ví dụ như nó có thể khởi tạo và chạy các activities, các broadcast và các intents,… Chúng ta coi như Context là một lớp ở mức ứng dụng (Application level- liên quan tới hệ thống).
+
+Trong android có hai nhóm context:
++ Application Context
+ + getApplication(): Lấy thẳng ra application.
+ + getApplicationContext(): Lấy ra context nằm trong application.
+...
++ Activity Context
+ + getBaseContext()
+ + Activity.this
+
++ nên cận thận khi sử hai nhóm context này để tối ưu bộ nhớ . 1 ví dụ là ta dùng toast thì nếu dùng nhóm Activity Context thì ta vô tình truyền Activity vào ==> Nó giữ lại activity trong GC tree là tốn bộ nhớ .
+
 ### Context thuộc android.content (android.content.Context).
 ## why ?
 * context giúp chúng ta dễ dàng truy cập và tương tác tới các tài nguyên của hệ thống, các thông tin, các dịch vụ (services), các thông số cấu hình, database, wallpaper, danh bạ, cuộc gọi, kết nối, chế độ rung (vibrator).
