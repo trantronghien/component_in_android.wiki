@@ -1,4 +1,4 @@
-# Activity ?
+# 1. Activity ?
 
 + Nói Nôm na giống như 1 màn hình xử lý trong Ứng dụng , và muốn một activity đc gọi thì phải khai báo trong Manifest.
 + Activity Stack hoạt động theo cơ chế LIFO ( Vào sau ra trước).
@@ -128,7 +128,7 @@ String lastName2  = extras.getString("lastName");
 ```
 Liên quan tới intent là Bunble và Intent Filter .
 
-# 4. Intent Filter là gì ?
+# Intent Filter là gì ?
 Activity, Service và BroadCast Receiver sử dụng Intent Filter để thông báo cho hệ thống biết các dạng Intent không xác định mà nó có thể xử lý. Nói cách khác,**Intent Filter là bộ lọc Intent, chỉ cho những Intent được phép đi qua nó**
 
 ## Why ?
@@ -148,7 +148,9 @@ Intent Filter mô tả khả năng của component định nghĩa nó. Khi hệ 
 ```
 _andoid:scheme_ Từ khóa này cho biết protocol (giao thức) để xử lý dữ liệu trong URI. Nói 1 cách đơn giản thì nó là kiểu của dữ liệu. 1 số kiểu khác như http, https, fpt, content...
 
-# 5. Bundle là gì ?
+==============================================================================
+
+# Bundle là gì ?
 Hiểu nôm na thì Bundle giống như kiện hàng bưu điện gồm có hàng và nhãn mác ghi thông tin bên ngoài. gói dữ liệu lại và gắn nhãn 
 cái này thực hiện thông qua các phương thức putxxx(key, data );
 khi nhận thì ta gọi lại Bundle với phương thức getxxx(key);
@@ -171,7 +173,7 @@ là 1 thành phần không thể thiếu trong Intent Thông thường thì bund
  [Parcelable](https://github.com/trantronghienit/Parcelable-Serializable-trong-Java-Androi)
 
 =================================================================================================
-# 6.BroadcastReceiver ?
+# 4.BroadcastReceiver ?
 
  Android BroadcastReceiver là một thành phần nơi bạn có thể đăng ký sự kiện của hệ thống (system) hay ứng dụng (application) chúng ta sẽ nhận được thông báo về các sự kiện một khi đã đăng ký.
 Ví dụ về việc phát tin bắt nguồn từ hệ thống có thể kể ra như thông báo pin yếu. 
