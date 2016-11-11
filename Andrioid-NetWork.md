@@ -1,5 +1,7 @@
 # 1. Giao thức truyền thông HTTP
 + mô hình http  
+ + GET và POST
+![difference_between_get_and_post_method_http](https://cloud.githubusercontent.com/assets/13708331/20205466/b7cf4592-a80b-11e6-950e-9d6e36e83cbf.png)
 Trong Android lập trình mạng gửi nhận dữ liệu . Về cơ bản có 2 API để làm việc với mạng:
 + **Apache HttpClient**:
   + Đây là một thư viện mã nguồn mở cung cấp bởi Apache.
