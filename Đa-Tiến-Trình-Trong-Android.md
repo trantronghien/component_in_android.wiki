@@ -1,5 +1,4 @@
-# AsyncTask ?
-
+# 1. AsyncTask ?
 Trong AsyncTask<Params, Progress, Result>  có 3 đối số là các Generic Type
 * lưu ý : Những đối số nào không sử dụng trong quá trình thực thi tiến trình thì ta thay bằng Void.
  * Params được truyền vào hàm doInBackground()
@@ -17,3 +16,8 @@ Trong AsyncTask<Params, Progress, Result>  có 3 đối số là các Generic Ty
  * isCancelled() : Trả về true nếu task này đã bị hủy bỏ trước khi nó hoàn thành như bình thường.
  * getStatus() : Trả về trạng thái hiện tại của task này
  * execute() : thực thi task với các thông số của task nhận vào 1 Runnable  void execute (Runnable runnable)
+
+### mô phỏng 
+![asytask](https://cloud.githubusercontent.com/assets/13708331/20203680/f93c008e-a7fb-11e6-99d9-4c0989a2d0fd.png)
+
+============================================================================================
