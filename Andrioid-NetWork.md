@@ -35,6 +35,15 @@ private String getXmlFromUrl(String urlString) {
         return xml;
     }
 ```
+một số lỗi gặp phải
+viện HttpClient không được support trong sdk 23
+
++ Nếu bạn dùng sdk 23 thì add thêm dòng này vào build.gradle:
+  + android { useLibrary 'org.apache.http.legacy' }
+
+cách 2:
+tải  Apache jar files 4.5.zip file ở đây: ![link down](https://hc.apache.org/downloads.cgi?Preferred=http%3A%2F%2Fapache.arvixe.com%2F)
+======================================================================
 ### HttpURLConnection:
 để khỏi phức tạp ta nên kiểm tra kết nối
 ```
