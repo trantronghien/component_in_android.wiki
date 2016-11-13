@@ -36,3 +36,10 @@ Thuộc tính của cha không được quan tâm dẫn đến toàn bộ thuộ
 ![view](https://cloud.githubusercontent.com/assets/13708331/19880871/85b4d192-a033-11e6-8c15-b0a878db0c7f.png)
 
 ![classview](https://cloud.githubusercontent.com/assets/13708331/17592985/91bb64ac-600e-11e6-8e11-8a0e2268f5e4.png)
+
+===================================================================================================
+# Một Số UI khác : 
+
+## Fragment là gì ?
+
+chuyển dữ liệu từ 1 fragment qua 1 fragment [xem trong Bundle how ](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#how--2) 
