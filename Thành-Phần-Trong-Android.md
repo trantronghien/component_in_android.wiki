@@ -166,6 +166,22 @@ là 1 thành phần không thể thiếu trong Intent Thông thường thì bund
  
 * bên nhận giống như đóng vai trò lấy ra và giải nén. `Bundle b = getIntent().getExtras();`
 
+* như ta đã biết bundle đóng vai trò đóng gói dữ liệu nên fragment chuyển dữ liệu cho fragment cũng sử dụng bundle 
+
+vd : 
+```
+   bên activity sử dụng fragment 
+   Bundle bundle = new Bundle();
+   bundle.putString("keyvalue" , "nội dung dữ liệu");
+   myfragment.setArguments(bundle);
+
+// bên fragment nhận 
+   Bundle bundle = getArguments();  // trả ra 1 bundle tương ứng 
+   // lấy dữ liệu
+   String data = bundle.getString("keyvalue");
+
+```
+
 ### Mối quan hệ của Intent và Bundle .
 
 ![bundle and intent in android](https://cloud.githubusercontent.com/assets/13708331/17776276/fc1246d2-6585-11e6-8d30-71e2e9990d9d.png)
