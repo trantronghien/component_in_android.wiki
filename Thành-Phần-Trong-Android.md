@@ -126,8 +126,12 @@ Bundle extras = this.getIntent().getExtras();
 String firstName1 = extras.getString("firstName");
 String lastName2  = extras.getString("lastName");
 ```
-Liên quan tới intent là Bunble và Intent Filter .
+### Một số trường hợp ngoài ý muốn: 
+ + khi chuyển từ activity này sang activity khác nhưng bấm nút back qua về ta lại quay về activity trc đó nhiều lần lặp lại như vậy => [fix](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#activity-stack-)
 
+*** ==> Liên quan tới intent là Bunble và Intent Filter .***
+
+=================================================
 # Intent Filter là gì ?
 Activity, Service và BroadCast Receiver sử dụng Intent Filter để thông báo cho hệ thống biết các dạng Intent không xác định mà nó có thể xử lý. Nói cách khác,**Intent Filter là bộ lọc Intent, chỉ cho những Intent được phép đi qua nó**
 
