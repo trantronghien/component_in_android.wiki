@@ -69,5 +69,20 @@ code :
  <activity android:name=".MainActivity" android:theme="@style/AppTheme.ActionBar.Transparent">
 ```
 
+# 2. Custom ActionBar 
 
+![transparent](https://cloud.githubusercontent.com/assets/13708331/20300237/cbb27460-ab50-11e6-8f39-3b9fd7daa11b.PNG)
 
+### 1. set màu cho ActionBar 
+ tạo 1 styles
+```
+```
+### 2. transparent ActionBar (làm trong suốt)
+```
+set styles 
+<!--làm trong suốt nofication bar và navigation bar-->
+    <style name="Theme.HomeScreen" parent="android:Theme.Holo.NoActionBar.TranslucentDecor" tools:targetApi="kitkat">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+```
