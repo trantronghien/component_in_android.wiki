@@ -1,6 +1,6 @@
 # Mục Lục
- 1 . [Full-Screen Mode](https://github.com/trantronghien/component_in_android/wiki/Android-IU#1-full-screen-mode)
- 2 . [ActionBar](https://github.com/trantronghien/component_in_android/wiki/Android-IU#2-custom-actionbar)
+ + 1 . [Full-Screen Mode](https://github.com/trantronghien/component_in_android/wiki/Android-IU#1-full-screen-mode) </br>
+ + 2 . [ActionBar](https://github.com/trantronghien/component_in_android/wiki/Android-IU#2-custom-actionbar)
 
 ======================================================================================================
 # 1. Full-Screen Mode
