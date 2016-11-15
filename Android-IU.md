@@ -1,0 +1,73 @@
+# Mục Lục
+ 1 . [Full-Screen Mode](https://github.com/trantronghien/component_in_android/wiki/_new#1-full-screen-mode)
+
+======================================================================================================
+# 1. Full-Screen Mode
+
+![Full-Screen Mode](https://cloud.githubusercontent.com/assets/13708331/20296576/487bbb86-ab3e-11e6-9047-a6a20ed7eeae.png)
+
+styles : default là mode 4 Sticky flag
+```
+ <!--làm trong suốt nofication bar và navigation bar-->
+    <style name="Theme.HomeScreen" parent="android:Theme.Holo.NoActionBar.TranslucentDecor" tools:targetApi="kitkat">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+```
+
+### 1. Non-immersive mode:
+### 2. Reminder bubble:
+```
+code :
+   public void toggleHideyBar() {
+
+        // The UI options currently enabled are represented by a bitfield.
+        // getSystemUiVisibility() gives us that bitfield.
+        int uiOptions = this.getWindow().getDecorView().getSystemUiVisibility();
+        int newUiOptions = uiOptions;
+        boolean isImmersiveModeEnabled =
+                ((uiOptions | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY) == uiOptions);
+
+        if (isImmersiveModeEnabled) {
+            Toast.makeText(this, "Turning immersive mode mode off", Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(this, "Turning immersive mode mode on", Toast.LENGTH_SHORT).show();
+        }
+
+        // Navigation bar hiding:  Backwards compatible to ICS.
+        if (Build.VERSION.SDK_INT >= 14) {
+            newUiOptions ^= View.SYSTEM_UI_FLAG_HIDE_NAVIGATION;
+        }
+
+        // Status bar hiding: Backwards compatible to Jellybean
+        if (Build.VERSION.SDK_INT >= 16) {
+            newUiOptions ^= View.SYSTEM_UI_FLAG_FULLSCREEN;
+        }
+
+        if (Build.VERSION.SDK_INT >= 18) {
+            newUiOptions ^= View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+        }
+
+        this.getWindow().getDecorView().setSystemUiVisibility(newUiOptions);
+    }
+```
+### 3. Immersive mode:
+```
+code :
+     View decorView = this.getWindow().getDecorView();
+     decorView.setSystemUiVisibility(
+                        View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                                | View.SYSTEM_UI_FLAG_FULLSCREEN
+                                | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+```
+### 4. Sticky flag
+> Use theme với activity muốn sử dụng set theme => 
+```
+ <activity android:name=".MainActivity" android:theme="@style/AppTheme.ActionBar.Transparent">
+```
+
+
+
