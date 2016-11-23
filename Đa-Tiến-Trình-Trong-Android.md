@@ -1,3 +1,6 @@
+#Menu 
+ 1. [AsyncTask]()
+
 # 1. AsyncTask ?
 Trong AsyncTask<Params, Progress, Result>  có 3 đối số là các Generic Type
 * lưu ý : Những đối số nào không sử dụng trong quá trình thực thi tiến trình thì ta thay bằng Void.
@@ -18,9 +21,13 @@ Trong AsyncTask<Params, Progress, Result>  có 3 đối số là các Generic Ty
  * execute() : thực thi task với các thông số của task nhận vào 1 Runnable  void execute (Runnable runnable)
  * publishProgress() : gọi hàm onProgressUpdate() để cập nhật giao diện.
 
+### [Code Demo](https://github.com/trantronghien/component_in_android/blob/master/ExampleAsynTask/AsyncTaskExample.java)
+
+
 ### mô phỏng 
 ![asytask](https://cloud.githubusercontent.com/assets/13708331/20203680/f93c008e-a7fb-11e6-99d9-4c0989a2d0fd.png)
 
 ============================================================================================
 
+# 2. Handler  và Thread ?
 
