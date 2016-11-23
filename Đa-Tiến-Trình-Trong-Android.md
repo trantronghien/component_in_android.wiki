@@ -1,5 +1,5 @@
 #Menu 
- 1. [AsyncTask]()
+ 1. [AsyncTask](https://github.com/trantronghien/component_in_android/wiki/%C4%90a-Ti%E1%BA%BFn-Tr%C3%ACnh-Trong-Android#1-asynctask-)
 
 # 1. AsyncTask ?
 Trong AsyncTask<Params, Progress, Result>  có 3 đối số là các Generic Type
