@@ -1,3 +1,16 @@
+# Mục Lục :
+* [Activity](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#1-activity-)
+ * [Activity Stack](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#1-activity-)
+ * [Tasks là gì?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#tasks-l%C3%A0-g%C3%AC)
+* [Context là gì](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#1a-context-l%C3%A0-g%C3%AC-)
+* [Content Provider ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#2-content-provider-)
+* [Intent là gì ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#3-intent-l%C3%A0-g%C3%AC-)
+* [Intent Filter là gì ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#intent-filter-l%C3%A0-g%C3%AC-)
+* [Bundle là gì ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#bundle-l%C3%A0-g%C3%AC-)
+* [BroadcastReceiver ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#4broadcastreceiver-)
+ * [Sử dụng Intent để gửi và Nhận broadcast](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#s%E1%BB%AD-d%E1%BB%A5ng-intent-%C4%91%E1%BB%83-g%E1%BB%ADi-v%C3%A0-nh%E1%BA%ADn-broadcast)
+
+
 # 1. Activity ?
 
 + Nói Nôm na giống như 1 màn hình xử lý trong Ứng dụng , và muốn một activity đc gọi thì phải khai báo trong Manifest.
