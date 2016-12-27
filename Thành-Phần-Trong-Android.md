@@ -5,6 +5,8 @@
 * [Context là gì](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#1a-context-l%C3%A0-g%C3%AC-)
 * [Content Provider ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#2-content-provider-)
 * [Intent là gì ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#3-intent-l%C3%A0-g%C3%AC-)
+ * [Một Số vấn đề Gửi Dữ liệu Bằng Intent giữa Activity, Fragment](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#3-intent-l%C3%A0-g%C3%AC-)
+
 * [Intent Filter là gì ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#intent-filter-l%C3%A0-g%C3%AC-)
 * [Bundle là gì ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#bundle-l%C3%A0-g%C3%AC-)
 * [BroadcastReceiver ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#4broadcastreceiver-)
@@ -142,7 +144,37 @@ String lastName2  = extras.getString("lastName");
 ### Một số trường hợp ngoài ý muốn: 
  + khi chuyển từ activity này sang activity khác nhưng bấm nút back qua về ta lại quay về activity trc đó nhiều lần lặp lại như vậy => [fix](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#activity-stack-)
 
-*** ==> Liên quan tới intent là Bunble và Intent Filter .***
+***==> Liên quan tới intent là Bunble và Intent Filter***
+
+### Một Số vấn đề Gửi Dữ liệu Bằng Intent giữa Activity, Fragment
+* khi gửi 1 thực thể đối tượng bằng Intent thì bắt buộc phải (Parcelable hoặc Serializable)[https://github.com/trantronghienit/Parcelable-Serializable-trong-Java-Android-]
+
+* 1. gửi từ fragment sang activity
+```
+Intent intent = new Intent(getActivity().getBaseContext(), TargetActivity.class);
+intent.putExtra("message", message);
+getActivity().startActivity(intent);
+
+```
+
+* 2. Gửi Từ activity sang fragment 
+```
+Gửi: 
+undle bundle = new Bundle();
+bundle.putString("message", "From Activity");
+//set Fragmentclass Arguments
+Fragmentclass fragobj = new Fragmentclass();
+fragobj.setArguments(bundle);
+
+Fragmnet nhận trong onCreateView method
+
+@Override
+public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+    String strtext = getArguments().getString("message");
+    return inflater.inflate(R.layout.fragment, container, false);
+}
+
+```
 
 =================================================
 # Intent Filter là gì ?
