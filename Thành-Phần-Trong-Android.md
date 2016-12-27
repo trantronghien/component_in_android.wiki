@@ -5,8 +5,7 @@
 * [Context là gì](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#1a-context-l%C3%A0-g%C3%AC-)
 * [Content Provider ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#2-content-provider-)
 * [Intent là gì ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#3-intent-l%C3%A0-g%C3%AC-)
- * [Một Số vấn đề Gửi Dữ liệu Bằng Intent giữa Activity, Fragment](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#3-intent-l%C3%A0-g%C3%AC-)
-
+ * [Một Số vấn đề Gửi Dữ liệu Bằng Intent giữa Activity, Fragment](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#m%E1%BB%99t-s%E1%BB%91-v%E1%BA%A5n-%C4%91%E1%BB%81-g%E1%BB%ADi-d%E1%BB%AF-li%E1%BB%87u-b%E1%BA%B1ng-intent-gi%E1%BB%AFa-activity-fragment)
 * [Intent Filter là gì ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#intent-filter-l%C3%A0-g%C3%AC-)
 * [Bundle là gì ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#bundle-l%C3%A0-g%C3%AC-)
 * [BroadcastReceiver ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#4broadcastreceiver-)
@@ -147,9 +146,9 @@ String lastName2  = extras.getString("lastName");
 ***==> Liên quan tới intent là Bunble và Intent Filter***
 
 ### Một Số vấn đề Gửi Dữ liệu Bằng Intent giữa Activity, Fragment
-* khi gửi 1 thực thể đối tượng bằng Intent thì bắt buộc phải (Parcelable hoặc Serializable)[https://github.com/trantronghienit/Parcelable-Serializable-trong-Java-Android-]
+* khi gửi 1 thực thể đối tượng bằng Intent thì bắt buộc phải [Parcelable hoặc Serializable](https://github.com/trantronghienit/Parcelable-Serializable-trong-Java-Android-)
 
-* 1. gửi từ fragment sang activity
+* 1. Gửi từ fragment sang activity
 ```
 Intent intent = new Intent(getActivity().getBaseContext(), TargetActivity.class);
 intent.putExtra("message", message);
