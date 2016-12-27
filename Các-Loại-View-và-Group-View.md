@@ -1,3 +1,11 @@
+# Mục Lục
+* [1. LayoutInflate là gì ?](https://github.com/trantronghien/component_in_android/wiki/LayoutInflate,-View-v%C3%A0-Group-View#1--layoutinflate-l%C3%A0-g%C3%AC-)
+
+* [2. View và Group View là gì ?](https://github.com/trantronghien/component_in_android/wiki/LayoutInflate,-View-v%C3%A0-Group-View#2-view-v%C3%A0-group-view-l%C3%A0-g%C3%AC-)
+* [Một Số UI khác :](https://github.com/trantronghien/component_in_android/wiki/LayoutInflate,-View-v%C3%A0-Group-View#m%E1%BB%99t-s%E1%BB%91-ui-kh%C3%A1c-)
+ * [Fragment là gì ?](https://github.com/trantronghien/component_in_android/wiki/LayoutInflate,-View-v%C3%A0-Group-View#fragment-l%C3%A0-g%C3%AC-)
+
+
 # 1.  LayoutInflate là gì ?
 LayoutInflate là một component căn bản trên Android. LayoutInflate làm công việc chuyển mã từ một file layout xml lên view.
 
