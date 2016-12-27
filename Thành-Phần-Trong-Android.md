@@ -148,6 +148,7 @@ String lastName2  = extras.getString("lastName");
 ### Một Số vấn đề Gửi Dữ liệu Bằng Intent giữa Activity, Fragment
 * khi gửi 1 thực thể đối tượng bằng Intent thì bắt buộc phải [Parcelable hoặc Serializable](https://github.com/trantronghienit/Parcelable-Serializable-trong-Java-Android-)
 
+
 * 1. Gửi từ fragment sang activity
 ```
 Intent intent = new Intent(getActivity().getBaseContext(), TargetActivity.class);
