@@ -14,13 +14,57 @@ Trong AsyncTask<Params, Progress, Result>  có 3 đối số là các Generic Ty
  * onProgressUpdate() : Hàm thực hiện update giao diện khi có dữ liệu từ hàm doInBackground gửi xuống
  * onPostExecute() : Hàm này được thực hiện khi tiến trình kết thúc.
  * onCancelled() : được gọi khi đối tượng của asynctask này gọi phương thức cancel(true)
-* Một Số Phương Thức public 
+* ***Một Số Phương Thức public*** 
  * cancel(boolean): gọi hàm onCancelled()
  * isCancelled() : Trả về true nếu task này đã bị hủy bỏ trước khi nó hoàn thành như bình thường.
  * getStatus() : Trả về trạng thái hiện tại của task này
  * execute() : thực thi task với các thông số của task nhận vào 1 Runnable  void execute (Runnable runnable)
  * publishProgress() : gọi hàm onProgressUpdate() để cập nhật giao diện.
+ * get()  : hàm này sẽ lấy dữ liệu sau khi tiến trình làm việc xong , nói nôm na là lấy kết quả từ hàm onPostExecute()
 
+* Gọi execute() trong Fragment thì lưu ý gọi trong hàm onCreate() của fragment
+```
+...
+...onCreate()
+mTask = new MyAsyncTask();
+mTask.execute();
+...
+...onCreateView()
+myInfo = mTask.get();
+super.onCreateView()
+
+```
+
+* Trong trường hợp muốn lấy dữ liệu Gián tiếp từ 1 tiến trình ta nên dùng interface callback để lấy dữ liệu
+ * ví dụ:
+```
+AsyncResponse.class
+public interface AsyncResponse {
+    void processFinish(String output);
+}
+=================================================
+DownloadJson.class
+public class DownloadJson extends AsyncTask<String, Void, String> 
+....
+public AsyncResponse delegate;   
+....
+protected void onPostExecute(String json_result) {
+     delegate.processFinish(json_result);        
+ }
+==================================================
+MyFragments.class
+public class MyFragments extends Fragment implements AsyncResponse
+...
+// contructor hoăc onCreate nếu là fragment
+  downloadJson.delegate = this;
+...       
+// Overrite hàm này để lấy dữ liệu từ tham số 
+ @Override
+    public void processFinish(String output) {
+        dataJson = output;   // lúc này đã có dữ liệu gián tiếp từ thead
+    }
+...
+```
 ### [Code Demo](https://github.com/trantronghien/component_in_android/blob/master/ExampleAsynTask/AsyncTaskExample.java)
 
 
