@@ -11,6 +11,12 @@
 * [BroadcastReceiver ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#4broadcastreceiver-)
  * [Sử dụng Intent để gửi và Nhận broadcast](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#s%E1%BB%AD-d%E1%BB%A5ng-intent-%C4%91%E1%BB%83-g%E1%BB%ADi-v%C3%A0-nh%E1%BA%ADn-broadcast)
 
+* [Notification ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#5notification-)
+ * [Cách Bước tạo Notification](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#c%C3%A1ch-b%C6%B0%E1%BB%9Bc-t%E1%BA%A1o-notification)
+ * [Hiển thị Progress trong Notification](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#hi%E1%BB%83n-th%E1%BB%8B-progress-trong-notification)
+ * [Một số vấn đề "Back stack" ví dụ tình huống](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#m%E1%BB%99t-s%E1%BB%91-v%E1%BA%A5n-%C4%91%E1%BB%81-back-stack-v%C3%AD-d%E1%BB%A5-t%C3%ACnh-hu%E1%BB%91ng)
+
+
 
 # 1. Activity ?
 
