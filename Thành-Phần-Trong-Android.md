@@ -291,6 +291,130 @@ tất nhiên là có Intent Trong Broadcast receiver dùng để broadcasting s�
 * Hãy chắc chắn rằng các broadcast mà bạn gửi không nhận được từ các application khác. Hãy chỉ định hạn chế (limitation) để broadcast chỉ có thể nhận trong application của bạn.
 * Cũng giống như thế khi đăng ký một receiver, hãy chắc chắn rằng bạn không nhận các broadcast của các applications khác.
 
+# 5.Notification ?
++ Notification là dạng thông báo xuất hiện ở phần trên cùng của màn hình
+![maxresdefault](https://cloud.githubusercontent.com/assets/13708331/22055194/88dcde28-dd8c-11e6-906a-3199f4c7efb8.jpg)
+
+## Cách Bước tạo Notification
++ B1: tạo 1 builder
+```
+  NotificationCompat.Builder builder = new NotificationCompat.Builder(this)
+                .setSmallIcon(R.drawable.ic_notifi)
+                .setContentTitle("Tên Tiêu đề thông báo ")
+                .setContentText("nội dung thong báo");
+```
+ + Một số hàm gán cho buider notification
+```
+ builder.setSubText("Go to love-activity");  // đoạn text nhỏ nằm dưới nội dung của thông báo
+  builder.setAutoCancel(true); // Tự động cancel khi ấn vào notification
+ builder.setAutoCancel(true);  // tự hủy khi người dùng click vào thông báo
+```
+      
+
++ B2: Tạo PendingIntent (PendingIntent cho phép khi nhấn vào notification thì chuyển đển màn hình định nghĩa vào truyền vào Internt)
+```
+        Intent intent = new Intent(this , MyClass.class);
+        PendingIntent pendingIntent = PendingIntent.getActivity(this ,
+                0 ,
+                intent 
+                , PendingIntent.FLAG_UPDATE_CURRENT);
+```
++ B3: gán thành phần cho Builder ví dụ như âm thanh thông báo hay một số hành động khác 
+ + Các loại thông báo thường (notification) được sử dụng:
+  + Thông thường là hiển thị thông báo trên thanh trạng thái (xem ví dụ demo).
+  + Thông báo cho người sử dụng bằng một tín hiệu rung của thiết bị
+  + Thông báo bằng các chớp sáng màn hình như tin nhắn.
+  + Thông báo bằng các chớp sáng các đèn LED có sẵn trên thiết bị
+```
+        builder.setContentIntent(pendingIntent);   // set pending Intent cho builder
+        //Uri uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);  // thông báo mặc định của hệ thống
+        Uri uri = Uri.parse("android.resource://" 
+         + getPackageName() + "/"
+         + R.raw.mysong.pm3);  // âm thanh từ ứng dụng ta định nghĩa
+        builder.setSound(uri);
+```
+
+B4: Kích hoạt Notification thông qua NotificationManager 
+```
+        int notificationId = 113;   // tạo id cho từng thông báo để có thể kích hoạt và tắt nó thông qua id
+        NotificationManager manager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+        manager.notify(notificationId , builder.build()); // builder.build() là 1 notification
+
+       // =====================================================================================
+      // == > Muốn tắt thông báo thì ta cũng lấy Service của hệ thống thông qua NotificationManager
+      //   NotificationManager manager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+      // và gọi 
+     //  manager.cancel(notificationId);    // tắt thông qua id của nó
+    // ngoài ra ta có thể dùng manager.cancelAll(); để tắt hết tất cả thông báo của hệ thống mà ko liên quan gì đến ứng dụng 
+
+```
+### Hiển thị Progress trong Notification
++ builder.setProgress(max, progress, indeterminate)
+ + indeterminate = true
+![85656897-34e8-4a8b-af34-b42d3462ed6f](https://cloud.githubusercontent.com/assets/13708331/22057279/9524d578-dd96-11e6-83a1-03c92265e103.jpg)
+ + indeterminate = false
+![80a64c22-c010-4277-8d95-7017dffa59dd](https://cloud.githubusercontent.com/assets/13708331/22057304/bd5e11ee-dd96-11e6-81d3-853580cc83ef.jpg)
+
+```
+new Thread(
+            new Runnable() {
+                @Override
+                public void run() {
+                    int incr, notic_id = NOTIFICATION_ID;
+                    for (incr = 0; incr <= 100; incr+=5) {
+                        builder.setProgress(100, incr, false);
+//                        builder.setProgress(0, 0, true);
+                        notificationManager.notify(notic_id, builder.build());
+                        try {
+                            Thread.sleep(1000);
+                        } catch (InterruptedException e) {
+                            Log.d("ProcessBar", "sleep failure");
+                        }
+                    }
+                    builder.setContentText("Download complete")
+                            .setProgress(0, 0, false);
+                    notificationManager.notify(notic_id, builder.build());
+                }
+            }
+        ).start();
+```
+### Một số vấn đề "Back stack" ví dụ tình huống 
+Khi xây dựng ứng dụng cho phép hiển thị Notification, sẽ có trường hợp có thể khi click vào notification đó để navigate tới một Activity nằm “sâu” trong app (qua >= 2 thao tác mới có thể mở được màn hình này). Ví dụ:
+SplashScreenActivity --> ListActivity --> DetailActivity
+Khi nhấn button “Back”, bạn chắc chắn không muốn thoát khỏi app ngay và luôn mà sẽ muốn app navigate tới màn hình “cha” tương ứng mà mình chỉ định trước 
++ Vì sao lại xảy ra tình trạng này?
+ Xảy ra khi PendingIntent mà bạn cung cấp cho Notification luôn chạy một task mới với một Acitivity tương ứng vd:
+```
+Intent detailIntent = new Intent(this, DetailActivity.class);
+PendingIntent pendingIntent = PendingIntent.getActivity(this, 0, detailIntent, PendingIntent.FLAG_UPDATE_CURRENT);
+```
++  Giải pháp:
+Sử dụng TaskStackBuilder: một class đặc biệt dùng để xử lý flag và back stack cho notification trong Android:
+
+```
+// Khai báo intent cho Activity tương ứng
+Intent detailIntent = new Intent(this, DetailActivity.class);
+
+// Khai báo TaskStackBuilder
+TaskStackBuilder stackBuilder = TaskStackBuilder.create(this);
+stackBuilder.addNextIntentWithParentStack(detailIntent);
+
+// Khai báo PendingIntent cho Notification
+PendingIntent pendingIntent = stackBuilder.getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT);
+```
+gọi phương thức addNextIntentWithParentStack() - đây là một cách ngắn gọn để điều chỉnh cho Acitivity được mở ra từ Notification hoạt động theo cách bạn muốn: mở Parent Activity khi nhấn back button. Như đã tháy ở trên, việc implement cực kỳ đơn giản, chỉ cần truyền param cho phương thức trên là Intent tương ứng đã được khai báo.
+
+Tuy nhiên để chạy được đoạn code trên chính xác, ta cần phải vào AndroidManifest.xml và khai báo parent Activity cho DetailActivity để xác định Activity sẽ navigate tới sau khi đóng DetailActivity:
+```
+<activity
+    android:name=".DetailActivity"
+    android:label="@string/title_activity_order_detail"
+    android:launchMode="singleTask"
+    android:parentActivityName=".view.activity.MainActivity_"/>
+```
+Việc khai báo android:launchMode="singleTask" để đảm bảo chỉ có một DetailActivity được chạy, ngăn ngừa việc bản sao Activity
+
+
 
 
 
