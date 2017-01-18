@@ -245,6 +245,7 @@ vd :
 
 =================================================================================================
 # 4.BroadcastReceiver ?
+![onreceice](https://cloud.githubusercontent.com/assets/13708331/17920635/e7f96a12-69ff-11e6-8dc3-31e348f9865d.jpg)
 
  Android BroadcastReceiver là một thành phần nơi bạn có thể đăng ký sự kiện của hệ thống (system) hay ứng dụng (application) chúng ta sẽ nhận được thông báo về các sự kiện một khi đã đăng ký.
 Ví dụ về việc phát tin bắt nguồn từ hệ thống có thể kể ra như thông báo pin yếu. 
@@ -253,24 +254,103 @@ Ví dụ về việc phát tin bắt nguồn từ hệ thống có thể kể ra
 ## Tại Sao Phải Sử dụng BroadcastReceiver ?
 Nghe và nhận Mọi hoạt động của hệ thống android , tương tác từ ứng dụng này sang ứng dụng khác .
 
-## Use 
-### * Có 2 cách để đăng ký Android broadcast receiver.
+## Cách Tạo và sử dụng BroadcastReceiver 
+* B1: Tạo BroadcastReceiver bằng cách new BroadcastReceiver hoặc tạo ra 1 class kế thừa từ BroadcastReceiver 
+* B2: Tạo Bộ Lọc là IntentFilter lọc ra các sự kiện cần lắng nghe 
+* B3: đăng ký BroadcastReceiver với lệnh  registerReceiver(myBroadcastReceiver , intentFilter); 
 
-![onreceice](https://cloud.githubusercontent.com/assets/13708331/17920635/e7f96a12-69ff-11e6-8dc3-31e348f9865d.jpg)
+### Có 2 cách để đăng ký Android broadcast receiver.
++ ***1. Đăng ký trong code Java (Vòng đời của BroadcastReceiver phụ thuộc vào vòng đời của ứng dụng tức là khi kết thúc vòng đời của ứng dụng thì BroadcastReceiver của ta đăng ký cũng cáo phó luôn)***
 
-* Một là phương thức tĩnh khi đăng ký broadcast receiver trong ứng dụng thông qua file AndroidManifest.xml.
-đăng ký tĩnh được sử dụng để định rõ sự kiện (event) mà receiver nên phản ứng lại . Chính vì thế mỗi lần sự kiện này (MyBroadcast) xảy ra  method onReceive() của MyBroadcastReceiver sẽ được gọi .
-Khi method onReceive() kết thúc, BroadcastReceiver của bạn sẽ bị hủy.
+code demo:
+```
+b1: 
+ BroadcastReceiver broadcastReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
+            if (connectivityManager.getActiveNetworkInfo() != null){
+                Toast.makeText(context, "Bật Wifi", Toast.LENGTH_SHORT).show();
+            }else{
+                Toast.makeText(context, "Tắt Wifi", Toast.LENGTH_SHORT).show();
+            }
+        }
+    };
+b2:
+IntentFilter intentFilter = new IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION);
+b3:
+registerReceiver(broadcastReceiver , intentFilter);
+// unregisterReceiver(broadcastReceiver );
+```
 
-Một vài sự kiện cần có PERMISSIONS (cho phép)
++ ***2.Đăng ký BroadcastReceiver trong AndroidManifest (nó sẽ trở thành service và không cần chạy ứng dụng chỉ cần cài nó đã chạy nền và lắng nghe)***
+```
+b1:
+MyReceiver.class
+public class MyReceiver extends BroadcastReceiver {
+   @Override
+   public void onReceive(Context context, Intent intent) {
+      Toast.makeText(context, "Intent Detected.", Toast.LENGTH_LONG).show();
+   }
+}
+b2 và b3:
+AndroidManifest
+<!--b3-->
+<receiver android:name="MyReceiver">
+   <!--b2-->
+      <intent-filter>
+         <action android:name="android.intent.action.BOOT_COMPLETED">
+         </action>
+      </intent-filter>
+   </receiver>
+```
+
+Một số action trong intent-filter
  * vd:
 ```
-<action android:name="android.intent.action.PHONE_STATE" />
-<uses-permission android:name="android.permission.READ_PHONE_STATE" />
+android.intent.action.BATTERY_CHANGED
+android.intent.action.BATTERY_LOW
+android.intent.action.BATTERY_OKAY
+android.intent.action.BOOT_COMPLETED
+android.intent.action.DATE_CHANGED
+ndroid.intent.action.REBOOT
+...
 ```
 * Hai là phương thức động để đăng ký broadcast receiver thông qua việc sử dụng method >
- * Context.registerReceiver() đăng ký 
- * Context.unregisterReceiver() gỡ đăng ký 
+ * Context.registerReceiver(myBroadcast) đăng ký 
+ * Context.unregisterReceiver(myBroadcast) gỡ đăng ký 
+## Broadcasting Custom Intents
+ngoài việc lọc theo sự kiện mà google đã định sẵn ta cũng có thể tự định nghĩa riếng action riêng và chuyển gửi dữ liệu thông qua Intent 
+code demo 
+```
+b1:
+MainActivity
+...
+ public void broadcastIntent(View view){
+      Intent intent = new Intent();
+      intent.setAction("com.tutorialspoint.CUSTOM_INTENT"); sendBroadcast(intent);
+   }
+...
+b2:
+AndroidManifest
+...
+<!--gọi action intent mà ta tự định nghĩa ra -->
+receiver android:name="MyReceiver">
+         <intent-filter>
+            <action android:name="com.tutorialspoint.CUSTOM_INTENT">
+            </action>
+         </intent-filter>
+      </receiver>
+...
+
+MyReceiver.class
+public class MyReceiver extends BroadcastReceiver{
+   @Override
+   public void onReceive(Context context, Intent intent) {
+      Toast.makeText(context, "Intent Detected.", Toast.LENGTH_LONG).show();
+   }
+}
+```
 
 * Chúng ta phải hết sức cẩn thận khi tạo ra các broadcast receiver động. Nếu quên việc gỡ đăng ký broadcast receiver, hệ thống sẽ thông báo lỗi lộ (leaked) broadcast receiver.
 
@@ -297,6 +377,7 @@ tất nhiên là có Intent Trong Broadcast receiver dùng để broadcasting s�
 * Hãy chắc chắn rằng các broadcast mà bạn gửi không nhận được từ các application khác. Hãy chỉ định hạn chế (limitation) để broadcast chỉ có thể nhận trong application của bạn.
 * Cũng giống như thế khi đăng ký một receiver, hãy chắc chắn rằng bạn không nhận các broadcast của các applications khác.
 
+===================================================================================================
 # 5.Notification ?
 + Notification là dạng thông báo xuất hiện ở phần trên cùng của màn hình
 ![maxresdefault](https://cloud.githubusercontent.com/assets/13708331/22055194/88dcde28-dd8c-11e6-906a-3199f4c7efb8.jpg)
