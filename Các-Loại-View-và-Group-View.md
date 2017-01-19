@@ -50,5 +50,5 @@ Thuộc tính của cha không được quan tâm dẫn đến toàn bộ thuộ
 # Một Số UI khác : 
 
 ## Fragment là gì ?
-
+Ta hiểu thế này Activity giống như 1 tấm bảng và Fragment giống như những miếng dán trên tấm bảng Activity đó , có thể dán nhiều miếng dán trên tấm bảng đó hoặc cho chúng dán chồng lên nhau 
 chuyển dữ liệu từ 1 fragment qua 1 fragment [xem trong Bundle how ](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#how--2) 
