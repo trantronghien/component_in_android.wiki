@@ -1,5 +1,6 @@
 # Mục Lục
-* [1. LayoutInflate là gì ?](https://github.com/trantronghien/component_in_android/wiki/LayoutInflate,-View-v%C3%A0-Group-View#1--layoutinflate-l%C3%A0-g%C3%AC-)
+* [1. LayoutInflate là gì ?](https://github.com/trantronghien/component_in_android/wiki/C%C3%A1c-Lo%E1%BA%A1i-View-v%C3%A0-Group-View#1--layoutinflate-l%C3%A0-g%C3%AC-)
+ * [dùng như thế nào ?](https://github.com/trantronghien/component_in_android/wiki/C%C3%A1c-Lo%E1%BA%A1i-View-v%C3%A0-Group-View#d%C3%B9ng-nh%C6%B0-th%E1%BA%BF-n%C3%A0o-)
 
 * [2. View và Group View là gì ?](https://github.com/trantronghien/component_in_android/wiki/C%C3%A1c-Lo%E1%BA%A1i-View-v%C3%A0-Group-View#2-view-v%C3%A0-group-view-l%C3%A0-g%C3%AC-)
 * [Một Số UI khác :](https://github.com/trantronghien/component_in_android/wiki/C%C3%A1c-Lo%E1%BA%A1i-View-v%C3%A0-Group-View#m%E1%BB%99t-s%E1%BB%91-ui-kh%C3%A1c-)
