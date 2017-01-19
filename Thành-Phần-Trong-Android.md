@@ -23,6 +23,10 @@
 + Nói Nôm na giống như 1 màn hình xử lý trong Ứng dụng , và muốn một activity đc gọi thì phải khai báo trong Manifest.
 + Activity Stack hoạt động theo cơ chế LIFO ( Vào sau ra trước).
 
+### Vòng Đời của Activity
+![2cp6n](https://cloud.githubusercontent.com/assets/13708331/22095832/6c3186e8-de4a-11e6-85ab-ee246934a320.png)
+
+
 ### Activity Stack ?
 
 + Mỗi một Activity mới được mở lên nó sẽ ở bên trên Activity cũ. Đó là lý do chúng ta vào nhiều activity cùng lúc chúng ta bấm back chúng lại trở về activity cũ đây là 1 lỗi khó chịu trong lập trình để khắc phục bằng Cách setFlags cho intent
