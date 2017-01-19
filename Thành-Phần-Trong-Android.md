@@ -628,3 +628,24 @@ B7: Gọi Các Xử Lý trong Service các xử lý này sẽ trả về dữ li
 // biến service
 String currentTime = buckysservice.getCurrentTime();
 ```
+[code](https://github.com/trantronghien/component_in_android/tree/13f314dc351296a4b3aa00ec2abbf9ab3d637a88/BoundService/app/src/main/java/com/example/admin/boundservice)
+
+### 3. Intent Service ?
++ được sử dụng để thực hiện các nhiệm vụ tại một thời điểm, nghĩa là ***khi nhiệm vụ hoàn thành dịch vụ tự hủy***. 1 thứ khác so với 2 Service trên là Intent Service từ 1 thread riêng biệt chứ không như  2 Service trên chạy trong main thread
+
++ Cách sử dụng :
++ b1: 
+
+
+### Một Số Lưu ý:
++ Kích Hoạt Từ : 
+ + Service và IntentService có thể được kích hoạt từ bất kỳ thread nào , Activity hoặc thành phần khác trong ứng dụng .
+
++ Runs On
+ + Các Service chạy nền trên các Thread chính của ứng dụng.
+ + IntentService chạy trên các thread riêng biệt.
+
++ Những hạn Chế: 
+ + The Service có thể làm tắt nghẽn Main Thread của application.
+ + Các IntentService không thể chạy các tác vụ song song. Do đó tất cả thread xử lý sẽ đi vào hàng đợi thông điệp và sẽ thực hiện tuần tự. 
+
