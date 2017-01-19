@@ -1,7 +1,7 @@
 #Menu 
  1. [AsyncTask](https://github.com/trantronghien/component_in_android/wiki/%C4%90a-Ti%E1%BA%BFn-Tr%C3%ACnh-Trong-Android#1-asynctask-)
 
-# Một số So Sánh Liên Quan Đến Threa
+# Một số So Sánh Liên Quan Đến Thread
 ![so sanh thread](https://cloud.githubusercontent.com/assets/13708331/22103639/8395706e-de6e-11e6-96f4-d5b1b485c495.png)
 
 
