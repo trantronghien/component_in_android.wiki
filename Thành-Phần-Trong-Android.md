@@ -505,9 +505,126 @@ Tuy nhiên để chạy được đoạn code trên chính xác, ta cần phải
 ```
 Việc khai báo android:launchMode="singleTask" để đảm bảo chỉ có một DetailActivity được chạy, ngăn ngừa việc bản sao Activity
 
+# 6. Sevices ?
+ (Service) là một thành phần chạy ngầm bên trên hệ điều hành để thực hiện các hoạt động dài hạn mà không cần người sử dụng 
+tương tác.
+## Vòng đời của Từng loại Sevices 
+ + Đặc điểm của Service là được tạo 1 lần và start nhiều lần nhưng dừng 1 lần với lệnh stopService() có nghĩa là khi lệnh  startService thì nó nhảy vào onCreate() duy nhất 1 lần những lần sau có gọi startService  thì nó cũng có thể chạy hàm onStartCommand() .Nhiều lần gọi lệnh startService nhưng chỉ cần lệnh stopService() thì nó nhảy vào hàm onDetroy() duy nhất 1 lần để tắt service dù ta có gọi lệnh startService bao nhiêu lần đi nữa. 
 
+![1172852](https://cloud.githubusercontent.com/assets/13708331/22096405/dd33be3a-de4d-11e6-8b4b-d4e386f684e4.png)
 
+## Các Bước Tạo và sử dụng 1 Sevices:
++ B1: Tạo Sevices bằng cách Tạo Ra 1 class extents từ Sevice và implements các phương thức cần thiết
++ B2: Đăng Ký Sevices trong AndroidManifest bằng cách khai báo tên class Sevices của ta trong thẻ ```<service android:name=".MyService"></service>```
++ B3: gọi và startSevices  bằng cách gọi startService() và bindService() tùy theo từng loại ta sử dụng 
 
+## Có 3 Loại Sevices là  UnBounded Service(Dịch vụ không bị ràng buộc) , Bound Service(Dịch vụ ràng buộc) và  IntentService 
+### 1. UnBounded Service(Dịch vụ không bị ràng buộc)
++ UnBounded Sevice hoạt động thế nào ?
+ + là loại Services sẽ tiếp tục chạy trong nền vô thời hạn, ngay cả khi các thành phần khởi tạo nó bị phá hủy trừ khi đc tắt bởi chính nó hoặc người dùng.
 
++ Dùng để làm gì ?
+  +  được sử dụng để thực hiện nhiệm vụ lâu dài và lặp đi lặp lại.
++ Cách Sử dụng 
+```
+PlaySongService.class 
+public class PlaySongService extends Service 
+...
+ @Override
+   public IBinder onBind(Intent intent){
+       // Service này là loại không giàng buộc (Un bounded)
+       // Vì vậy method này ko bao giờ được gọi.
+       return null;
+   }
+   @Override
+   public void onCreate(){
+       super.onCreate();
+       // Tạo đối tượng MediaPlayer, chơi file nhạc của bạn.
+       mediaPlayer = MediaPlayer.create(getApplicationContext(), R.raw.mysong);
+   }
+   @Override
+   public int onStartCommand(Intent intent, int flags, int startId){
+       // Chơi nhạc.
+       mediaPlayer.start();
+       return START_STICKY;
+   } 
+   @Override
+   public void onDestroy() {
+       // Giải phóng nguồn dữ nguồn phát nhạc.
+       mediaPlayer.release();
+       super.onDestroy();
+   }
+...
+// Đăng ký PlaySongService  trong AndroidManifest 
+// startSeviec thông qua Intent
+MainActivity.class
+....
+       Intent myIntent = new Intent(MainActivity.this, PlaySongService.class);
+       this.startService(myIntent);
+....
 
+```
+### 2.Bound Service(Dịch vụ ràng buộc)
++ Bound Service Hoạt động thế nào ? 
+![image](https://cloud.githubusercontent.com/assets/13708331/22101710/26c7f2a0-de67-11e6-8eaf-50e1ff8196ea.png)
 
+ + Cũng bắt đầu bằng onCreate() rồi đến onBind()  và service chạy background.
+ + Khi không còn client kết nối tới thì service gọi onUnbind() rồi onDestroy().
+ + được start bởi gọi bindService() và  bị gỡ giàng buộc hoặc bị hủy bởi gọi unbindService()
+
+***Các bước tạo Bound Service***
+* b1: Tạo Service Bằng cách tạo ra 1 class extends từ Service
+```
+MyService.class
+public class MyService extends Service 
+```
+* b2: đăng ký trong manifest
+```
+<service android:name=".MyService"></service>
+```
+* b3: Tao 1 Class extentds Binder để lấy services 
+```
+ inner class của MyService.class
+public class MyLocalBinder extends Binder {
+        MyService getServices(){
+            return MyService.this;
+        }
+    }
+```
+* b4: viết hàm xử lý chúng ta tự định nghĩa muốn đc xử lý trong service
+```
+MyService.class
+ public String getCurrentTime(){
+        SimpleDateFormat dateFormat = new SimpleDateFormat("HH:mm:ss" , Locale.US);
+        return dateFormat.format(new Date());
+    }
+```
+* b5: tạo biến kết nối đến services và nhận binder từ Service để lấy services để gọi các hàm xử lý cần dùng 
+```
+private ServiceConnection buckysConnection = new ServiceConnection() {
+        @Override
+        public void onServiceConnected(ComponentName componentName, IBinder mybinder) {
+            MyLocalBinder binder = (MyLocalBinder) mybinder;
+            buckysservice = binder.getServices();
+            isBound = true;
+
+        }
+
+        @Override
+        public void onServiceDisconnected(ComponentName componentName) {
+            isBound = false;
+        }
+    };
+```
+* B6: Start Service
+```
+...
+       Intent intent = new Intent(this , MyService.class);
+        bindService(intent, buckysConnection  , Context.BIND_AUTO_CREATE);
+...
+```
+B7: Gọi Các Xử Lý trong Service các xử lý này sẽ trả về dữ liệu khi Service xử lý xong 
+```
+// biến service
+String currentTime = buckysservice.getCurrentTime();
+```
