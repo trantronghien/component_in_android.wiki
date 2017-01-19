@@ -1,1 +1,1 @@
-Welcome to the component_in_android wiki!
+Một vài thứ về android
