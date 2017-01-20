@@ -110,9 +110,19 @@ Trong android có hai nhóm context:
 # 2. Content Provider ?
 * Content provider là một thành phần để quản lý truy cập dữ liệu trong hệ thống android
 * Content Provider hoạt động rất giống với một cơ sở dữ liệu, bạn có thể truy vấn, chỉnh sửa nội dung, cũng như là thêm xóa các nội dung sử dụng các phương thức: insert(), update(), delete(), query().
+
+## Phân loại Content Provider
++ Dựa vào mục đích sử dụng của Content Provider, có thể chia làm 5 loại sau:
+ + Private Content Provider: Là provider không chia sẻ data với ứng dụng khác, là loại Content Provider an toàn nhất.
+ + Public Content Provider: Là provider chia sẻ cho các ứng dụng khác cùng sử dụng
+ + Partner Content Provider: Là provider được sử dụng bởi 1 vài ứng dụng cụ thể làm bởi “trusted partner company” (công ty đối tác)
+ + In-house Content Provider: Là provider được sử dụng bởi các ứng dụng nội bộ.
+ + Temporary permit Content Provider: Là provider gần như private provider, nhưng cho phép những ứng dụng cụ thể access tới 1 URI cụ thể.
+
 ## Why use ?
 * giả sử bạn tạo ra 1 app mà trong app đó có csdl bây giờ làm sao bạn cho app khác cũng có thể dùng chung cở sở dữ liệu của app chúng ta lúc đó bạn phải dùng tới Content Provider tạo và định nghĩa cho app khác có thể sử dụng .
 * lý do thứ 2 bạn dùng  Content Provider là nếu bạn muốn truy cập dữ liệu của hệ thống thì phải sao ? vì google đã định nghĩa sẵn cho chúng ta 1 số Content Provider để chúng ta sử dụng nền trong trường hợp muốn lấy dữ liệu hệ thống ví dụ như danh bạ , sms , lịch ... thì ta phải dùng Content Provider .
+
 ## How ?
 ### Uri nó làm gì ? Dùng để làm gì ?
 * URI Uniform Resource Identifier ( Định dạng tài nguyên thống nhất) là một chuỗi ký tự được sử dụng để xác định, nhận dạng một tên hoặc một tài nguyên .
