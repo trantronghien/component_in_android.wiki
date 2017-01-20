@@ -23,7 +23,7 @@
 (https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#2bound-serviced%E1%BB%8Bch-v%E1%BB%A5-r%C3%A0ng-bu%E1%BB%99c)
      * [Intent Service ?]
 (https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#3-intent-service-)
-* [Một Số Lưu ý:]
+ * [Một Số Lưu ý về Service:]
 (https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#m%E1%BB%99t-s%E1%BB%91-l%C6%B0u-%C3%BD)
 
 
