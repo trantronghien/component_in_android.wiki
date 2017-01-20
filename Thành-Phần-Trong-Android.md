@@ -9,6 +9,7 @@
  * [Intent Filter là gì ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#intent-filter-l%C3%A0-g%C3%AC-)
  * [Bundle là gì ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#bundle-l%C3%A0-g%C3%AC-)
 * [4. BroadcastReceiver ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#4broadcastreceiver-)
+ * [Cách Tạo và sử dụng BroadcastReceiver có 2 cách: ](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#c%C3%A1ch-t%E1%BA%A1o-v%C3%A0-s%E1%BB%AD-d%E1%BB%A5ng-broadcastreceiver)
  * [Sử dụng Intent để gửi và Nhận broadcast](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#s%E1%BB%AD-d%E1%BB%A5ng-intent-%C4%91%E1%BB%83-g%E1%BB%ADi-v%C3%A0-nh%E1%BA%ADn-broadcast)
 
 * [5. Notification ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#5notification-)
@@ -268,7 +269,7 @@ Ví dụ về việc phát tin bắt nguồn từ hệ thống có thể kể ra
 ## Tại Sao Phải Sử dụng BroadcastReceiver ?
 Nghe và nhận Mọi hoạt động của hệ thống android , tương tác từ ứng dụng này sang ứng dụng khác .
 
-## Cách Tạo và sử dụng BroadcastReceiver 
+## Cách Tạo và sử dụng BroadcastReceiver chung theo 3 bước cơ bản sau:
 * B1: Tạo BroadcastReceiver bằng cách new BroadcastReceiver hoặc tạo ra 1 class kế thừa từ BroadcastReceiver 
 * B2: Tạo Bộ Lọc là IntentFilter lọc ra các sự kiện cần lắng nghe 
 * B3: đăng ký BroadcastReceiver với lệnh  registerReceiver(myBroadcastReceiver , intentFilter); 
@@ -375,15 +376,34 @@ Intent intent = new Intent();
 intent.setAction("MyBroadcast");
 intent.putExtra("value", 1000);
 sendBroadcast(intent);
--------------- Nhận ------------------
+-------------- Nhận trong hàm onReceive------------------
 Bundle extras = intent.getExtras();
 if (extras != null) {
    if(extras.containsKey("value")){
       String value=extras.get("value");
    }
 }
+vd2:
+--------------gủi----------------
+Intent intent = new Intent("com.example.admin.intentservices");
+        intent.putExtra("savepath" , path);
+        intent.putExtra("resulf" , result);
+        sendBroadcast(intent);
+--------------nhận---------------
+...
+onReceive(Context context, Intent intent){
+    String pathName = intent.getStringExtra("savepath");
+    int result = intent.getIntExtra("resulf" , 0);
+}
+...
+-------------đăng ký------------
+registerReceiver(broadcastReceiver , new IntentFilter("com.example.admin.intentservices"));
+-------------hủy đăng ký-------
+unregisterReceiver(broadcastReceiver);
 ```
-__Các Intent trong Broadcast receiver và Activity có khác nhau không ?__
+[code example](https://github.com/trantronghien/component_in_android/tree/master/IntentServices/app/src/main/java/com/example/admin/intentservices)
+
+### Các Intent trong Broadcast receiver và Activity có khác nhau không ?
 tất nhiên là có Intent Trong Broadcast receiver dùng để broadcasting sẽ __chạy ở background__
 
 ### Security Broadcast receivers :
