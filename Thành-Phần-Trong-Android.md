@@ -13,6 +13,7 @@
 ================================================
 
 * [3. Intent là gì ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#3-intent-l%C3%A0-g%C3%AC-)
+ * [Intent được chia làm 2 loại](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#-intent-%C4%91%C6%B0%E1%BB%A3c-chia-l%C3%A0m-2-lo%E1%BA%A1i)
  * [Một Số vấn đề Gửi Dữ liệu Bằng Intent giữa Activity, Fragment](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#m%E1%BB%99t-s%E1%BB%91-v%E1%BA%A5n-%C4%91%E1%BB%81-g%E1%BB%ADi-d%E1%BB%AF-li%E1%BB%87u-b%E1%BA%B1ng-intent-gi%E1%BB%AFa-activity-fragment)
  * [Intent Filter là gì ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#intent-filter-l%C3%A0-g%C3%AC-)
  * [Bundle là gì ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#bundle-l%C3%A0-g%C3%AC-)
@@ -105,11 +106,13 @@ Trong android có hai nhóm context:
 ### Mô phỏng 
 ![context](https://cloud.githubusercontent.com/assets/13708331/17592980/8fd5e6d0-600e-11e6-84ad-f6c85f0569ee.png)
 
+============================================================================
 # 2. Content Provider ?
 * Một thành phần Content Provider cung cấp dữ liệu từ một ứng dụng tới các ứng dụng khác theo yêu cầu. Những yêu cầu này được xử lý bởi các phương thức của lớp ContentResolver. Một Content Provider có thể sử dụng các cách khác nhau để lưu giữ dữ liệu và dữ liệu có thể được lưu giữ trong một cơ sở dữ liệu, một file, hoặc có thể thông qua một mạng..
 * Content Provider giúp bạn tập trung nội dung trong một vị trí và có nhiều các ứng dụng khác nhau có thể truy cập nó khi cần thiết. Một Content Provider vận hành khá giống một cơ sở dữ liệu, nơi mà bạn có thể truy vấn nó, sửa đổi nội dung, cũng như thêm hoặc xóa nội dung bởi sử dụng các phương thức insert(), update(), delete() và query(). Trong hầu hết tình huống, dữ liệu này được lưu trữ trong một SQlite database.
 * Một Content Provider được triển khai như là một lớp con của lớp ContentProvider và phải triển khai một tập APIs chuẩn để cho phép các ứng dụng thực hiện các transaction
 
+==============================================================
 # 3. Intent là gì ?
 * Intent là một cơ cấu cho phép **truyền thông điệp** giữa các thành phần của 1 ứng dụng và giữa các ứng dụng với nhau.
 
@@ -139,7 +142,14 @@ vd :
 * Explicit Intents: intent đã được xác định thuộc tính component, nghĩa là đã chỉ rõ thành phần sẽ nhận và xử lý intent. Thông thường intent dạng này sẽ không bổ sung thêm các thuộc tính khác như action, data. Explicit Intent thường được sử dụng để khởi chạy các activity trong cùng 1 ứng dụng.
 
 * Implicit Intents: Intent không chỉ rõ component xử lý, thay vào đó nó bổ sung thông tin trong các thuộc tính. Khi intent được gửi đi, hệ thống sẽ dựa vào những thông tin này để quyết định component nào thích hợp nhất để xử lý nó.
-
+vd : 
+```
+// quay số 094258525 sử dụng intent
+String number = "094258525";
+Intent iCall = new Intent(Intent.ACTION_CALL, Uri.parse("tel:"
+                    + number));
+            startActivity(iCall);
+```
 ### * code demo về intent Gửi và Nhận
 
 * Activity gửi 
