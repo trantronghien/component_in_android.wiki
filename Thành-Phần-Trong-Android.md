@@ -1,21 +1,38 @@
 # Mục Lục :
+====================================================
+
 * [1. Activity](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#1-activity-)
  * [Activity Stack](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#1-activity-)
  * [Tasks là gì?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#tasks-l%C3%A0-g%C3%AC)
  * [Context là gì](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#1a-context-l%C3%A0-g%C3%AC-)
+
+==================================================================
+
 * [2. Content Provider ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#2-content-provider-)
+
+================================================
+
 * [3. Intent là gì ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#3-intent-l%C3%A0-g%C3%AC-)
  * [Một Số vấn đề Gửi Dữ liệu Bằng Intent giữa Activity, Fragment](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#m%E1%BB%99t-s%E1%BB%91-v%E1%BA%A5n-%C4%91%E1%BB%81-g%E1%BB%ADi-d%E1%BB%AF-li%E1%BB%87u-b%E1%BA%B1ng-intent-gi%E1%BB%AFa-activity-fragment)
  * [Intent Filter là gì ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#intent-filter-l%C3%A0-g%C3%AC-)
  * [Bundle là gì ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#bundle-l%C3%A0-g%C3%AC-)
+
+=============================================================
+
 * [4. BroadcastReceiver ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#4broadcastreceiver-)
  * [Cách Tạo và sử dụng BroadcastReceiver có 2 cách: ](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#c%C3%A1ch-t%E1%BA%A1o-v%C3%A0-s%E1%BB%AD-d%E1%BB%A5ng-broadcastreceiver)
  * [Sử dụng Intent để gửi và Nhận broadcast](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#s%E1%BB%AD-d%E1%BB%A5ng-intent-%C4%91%E1%BB%83-g%E1%BB%ADi-v%C3%A0-nh%E1%BA%ADn-broadcast)
+ * [Các Intent trong Broadcast receiver và Activity có khác nhau không ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#c%C3%A1c-intent-trong-broadcast-receiver-v%C3%A0-activity-c%C3%B3-kh%C3%A1c-nhau-kh%C3%B4ng-)
+
+===============================================================================================
 
 * [5. Notification ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#5notification-)
  * [Cách Bước tạo Notification](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#c%C3%A1ch-b%C6%B0%E1%BB%9Bc-t%E1%BA%A1o-notification)
  * [Hiển thị Progress trong Notification](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#hi%E1%BB%83n-th%E1%BB%8B-progress-trong-notification)
  * [Một số vấn đề "Back stack" ví dụ tình huống](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#m%E1%BB%99t-s%E1%BB%91-v%E1%BA%A5n-%C4%91%E1%BB%81-back-stack-v%C3%AD-d%E1%BB%A5-t%C3%ACnh-hu%E1%BB%91ng)
+
+==================================================================
+
 * [6. Sevices ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#6-sevices-)
  * [Vòng đời của Từng loại Sevices](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#v%C3%B2ng-%C4%91%E1%BB%9Di-c%E1%BB%A7a-t%E1%BB%ABng-lo%E1%BA%A1i-sevices)
  * Có 3 Loại Service
