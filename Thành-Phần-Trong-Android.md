@@ -691,6 +691,72 @@ String currentTime = buckysservice.getCurrentTime();
 
 [code](https://github.com/trantronghien/component_in_android/tree/master/IntentServices/app/src/main/java/com/example/admin/intentservices)
 
+### Service Asynchronously (Service không đồng bộ)
+ việc bạn có thể thực hiện 1 task không đồng bộ trong Service của bạn.
+Bạn có thể làm điều đó bằng cách tạo ra một class entends từ class AsyncTask. Class AsyncTask sẽ cho phép chúng ta thực hiện các tác vụ ngầm mà không cần phải tự sử lý các Threads
+vd : 
+```
+public class MyService extends Service {
+    @Override
+    public IBinder onBind(Intent arg0) {
+        return null;
+    }
+    @Override
+    public int onStartCommand(Intent intent, int flags, int startId) {
+        Toast.makeText(this, “Service Started”, Toast.LENGTH_LONG).show();
+        try {
+            new DoBackgroundTask().execute(
+                    new URL(“http://www.amazon.com/somefiles.pdf”),
+                    new URL(“http://www.wrox.com/somefiles.pdf”),
+                    new URL(“http://www.google.com/somefiles.pdf”),
+                    new URL(“http://www.learn2develop.net/somefiles.pdf”));
+        } catch (MalformedURLException e) {
+            e.printStackTrace();
+        }
+        return START_STICKY;
+    }
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        Toast.makeText(this, “Service Destroyed”, Toast.LENGTH_LONG).show();
+    }
+
+    private int DownloadFile(URL url) {
+
+try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        return 100;
+    }
+    private class DoBackgroundTask extends AsyncTask<URL, Integer, Long> {
+        protected Long doInBackground(URL... urls) {
+            int count = urls.length;
+            long totalBytesDownloaded = 0;
+            for (int i = 0; i < count; i++) {
+                totalBytesDownloaded += DownloadFile(urls[i]);
+                publishProgress((int) (((i+1) / (float) count) * 100));
+            }
+            return totalBytesDownloaded;
+        }
+        protected void onProgressUpdate(Integer... progress) {
+            Log.d(“Downloading files”,
+                    String.valueOf(progress[0]) + “% downloaded”);
+            Toast.makeText(getBaseContext(),
+                String.valueOf(progress[0]) + “% downloaded”,
+                Toast.LENGTH_LONG).show();
+        }
+        protected void onPostExecute(Long result) {
+            Toast.makeText(getBaseContext(),
+                    “Downloaded “ + result + “ bytes”,
+                    Toast.LENGTH_LONG).show();
+            stopSelf();
+        }
+    }
+}
+```
+
 ### Một Số Lưu ý:
 + Kích Hoạt Từ : 
  + Service và IntentService có thể được kích hoạt từ bất kỳ thread nào , Activity hoặc thành phần khác trong ứng dụng .
