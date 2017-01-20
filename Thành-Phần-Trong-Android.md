@@ -609,8 +609,13 @@ MainActivity.class
        Intent myIntent = new Intent(MainActivity.this, PlaySongService.class);
        this.startService(myIntent);
 ....
-
 ```
+ * Ý nghĩa của các thông số hàm onStartCommand() trả ra 
+    * START_NOT_STICKY : khi điện thoại hết bộ nhớ và giết các dịch vụ trước khi thực hiện kết thúc ***nói với các hệ điều hành để không bận tâm tái tạo các dịch vụ một lần nữa.***
+    * START_STICKY : khi điện thoại hết bộ nhớ và giết các dịch vụ trước khi thực hiện kết thúc ***nói với các hệ điều hành để tạo lại các dịch vụ sau khi đã có đủ bộ nhớ và gọi onStartCommand() một lần nữa với một Intent null***
+
+    * START_REDELIVER_INTENT : nói với các hệ điều hành để tạo lại các dịch vụ và truyền một Intent tương tự cho onStartCommand()
+
 ### 2.Bound Service(Dịch vụ ràng buộc)
 + Bound Service Hoạt động thế nào ? 
 ![image](https://cloud.githubusercontent.com/assets/13708331/22101710/26c7f2a0-de67-11e6-8eaf-50e1ff8196ea.png)
@@ -618,6 +623,7 @@ MainActivity.class
  + Cũng bắt đầu bằng onCreate() rồi đến onBind()  và service chạy background.
  + Khi không còn client kết nối tới thì service gọi onUnbind() rồi onDestroy().
  + được start bởi gọi bindService() và  bị gỡ giàng buộc hoặc bị hủy bởi gọi unbindService()
+ + điểm khác nhau lớn nhất của Bound Service và UnBound Service là Bound Service cho phép activity và một service hay 1 thành phần ứng dụng khác có quyền truy cập vào các phương thức khác bên trong service.
 
 ***Các bước tạo Bound Service***
 * b1: Tạo Service Bằng cách tạo ra 1 class extends từ Service
@@ -681,8 +687,9 @@ String currentTime = buckysservice.getCurrentTime();
 + được sử dụng để thực hiện các nhiệm vụ tại một thời điểm, nghĩa là ***khi nhiệm vụ hoàn thành dịch vụ tự hủy***. 1 thứ khác so với 2 Service trên là Intent Service từ 1 thread riêng biệt chứ không như  2 Service trên chạy trong main thread
 
 + Cách sử dụng :
-+ b1: 
++ tạo và đăng ký giống như UnBounded Service ở bước 1 nhưng thay vì extents Service thì ta extents IntentService và implements onHandleIntent() khi startService() IntentService thì chạy vào hàm  onHandleIntent() thay vì hàm onStartCommand() 
 
+[code](https://github.com/trantronghien/component_in_android/tree/master/IntentServices/app/src/main/java/com/example/admin/intentservices)
 
 ### Một Số Lưu ý:
 + Kích Hoạt Từ : 
