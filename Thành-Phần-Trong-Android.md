@@ -9,6 +9,13 @@
 ==================================================================
 
 * [2. Content Provider ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#2-content-provider-)
+ * [Phân loại Content Provider](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#ph%C3%A2n-lo%E1%BA%A1i-content-provider)
+ * [How use ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#how-)
+   * [Uri nó làm gì ? Dùng để làm gì ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#uri-n%C3%B3-l%C3%A0m-g%C3%AC--d%C3%B9ng-%C4%91%E1%BB%83-l%C3%A0m-g%C3%AC-)
+    * [Tạo Content Provider](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#t%E1%BA%A1o-content-provider)
+     * [Lấy và sử dụng Content Provider](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#l%E1%BA%A5y-v%C3%A0-s%E1%BB%AD-d%E1%BB%A5ng-content-provider)
+
+
 
 ================================================
 
@@ -113,6 +120,8 @@ Trong android có hai nhóm context:
 
 ## Phân loại Content Provider
 + Dựa vào mục đích sử dụng của Content Provider, có thể chia làm 5 loại sau:
+![e381c370-3e89-4c04-936e-866c97e8da95](https://cloud.githubusercontent.com/assets/13708331/22156733/35bcd5fe-df67-11e6-86f8-b24783f537e2.png)
+
  + Private Content Provider: Là provider không chia sẻ data với ứng dụng khác, là loại Content Provider an toàn nhất.
  + Public Content Provider: Là provider chia sẻ cho các ứng dụng khác cùng sử dụng
  + Partner Content Provider: Là provider được sử dụng bởi 1 vài ứng dụng cụ thể làm bởi “trusted partner company” (công ty đối tác)
