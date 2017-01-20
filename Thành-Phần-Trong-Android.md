@@ -108,9 +108,80 @@ Trong android có hai nhóm context:
 
 ============================================================================
 # 2. Content Provider ?
-* Một thành phần Content Provider cung cấp dữ liệu từ một ứng dụng tới các ứng dụng khác theo yêu cầu. Những yêu cầu này được xử lý bởi các phương thức của lớp ContentResolver. Một Content Provider có thể sử dụng các cách khác nhau để lưu giữ dữ liệu và dữ liệu có thể được lưu giữ trong một cơ sở dữ liệu, một file, hoặc có thể thông qua một mạng..
-* Content Provider giúp bạn tập trung nội dung trong một vị trí và có nhiều các ứng dụng khác nhau có thể truy cập nó khi cần thiết. Một Content Provider vận hành khá giống một cơ sở dữ liệu, nơi mà bạn có thể truy vấn nó, sửa đổi nội dung, cũng như thêm hoặc xóa nội dung bởi sử dụng các phương thức insert(), update(), delete() và query(). Trong hầu hết tình huống, dữ liệu này được lưu trữ trong một SQlite database.
-* Một Content Provider được triển khai như là một lớp con của lớp ContentProvider và phải triển khai một tập APIs chuẩn để cho phép các ứng dụng thực hiện các transaction
+* Content provider là một thành phần để quản lý truy cập dữ liệu trong hệ thống android
+* Content Provider hoạt động rất giống với một cơ sở dữ liệu, bạn có thể truy vấn, chỉnh sửa nội dung, cũng như là thêm xóa các nội dung sử dụng các phương thức: insert(), update(), delete(), query().
+## Why use ?
+* giả sử bạn tạo ra 1 app mà trong app đó có csdl bây giờ làm sao bạn cho app khác cũng có thể dùng chung cở sở dữ liệu của app chúng ta lúc đó bạn phải dùng tới Content Provider tạo và định nghĩa cho app khác có thể sử dụng .
+* lý do thứ 2 bạn dùng  Content Provider là nếu bạn muốn truy cập dữ liệu của hệ thống thì phải sao ? vì google đã định nghĩa sẵn cho chúng ta 1 số Content Provider để chúng ta sử dụng nền trong trường hợp muốn lấy dữ liệu hệ thống ví dụ như danh bạ , sms , lịch ... thì ta phải dùng Content Provider .
+## How ?
+### Uri nó làm gì ? Dùng để làm gì ?
+* URI Uniform Resource Identifier ( Định dạng tài nguyên thống nhất) là một chuỗi ký tự được sử dụng để xác định, nhận dạng một tên hoặc một tài nguyên .
+* một URI có định dạng sau:
+```
+<prefix>://<authority>/<data_type>/<id>
+```
+trong android thì 
+- prefix	Luôn luôn được thiết lập là content://
+- authority     Xác định tên của Content Provider, ví dụ contacts, browser ... Đối với Content Provider bên thứ ba hoặc do ta định nghĩa , nó có thể là tên đầy đủ, ví như com.tutorialspoint.statusprovider
+- data_type	Chỉ kiểu dữ liệu mà Provider cụ thể cung cấp. Ví dụ, nếu bạn đang lấy tất cả contact từ Content Provider có tên là Contacts, thì dữ liệu sẽ là people và URI sẽ như thế này content://contacts/people
+- id	Xác định bản ghi cụ thể được yêu cầu. Ví dụ, nếu bạn đang tìm số số liên hệ thứ 5 trong Coctacts thì URI sẽ như thế này content://contacts/people/5.
+
+### Tạo Content Provider
+* Có 5 bước để tạo: 
+  + B1:  tạo một class kế thừa từ class ContentProvider 
+  + B2:   định nghĩa địa chỉ URI cho Content Provider,uri này sẽ được sử dụng để truy cập nội dung đó .
+   ```
+    static final String PROVIDER_NAME = "com.example.provider.College";
+    static final String URL = "content://" + PROVIDER_NAME + "/students";
+    static final Uri CONTENT_URI = Uri.parse(URL);
+   ```
+  + B3: tạo Database cho riêng bạn để giữ nội dung này. Thường thì, Android sử dụng SQLite Database
+  + B4:  triển khai các truy vấn Content Provider để thực hiện các hoạt động cơ sở dữ liệu cụ thể.
+  + B5: đăng ký Content Provider của bạn trong mainifests bởi sử dụng thẻ <provider> .
+
+[code demo tạo provider](https://github.com/trantronghien/component_in_android/blob/master/ContentProvide/app/src/main/java/com/example/admin/contentprovide/provider/StudentsProvider.java)
+
+------
+
+### Lấy và sử dụng Content Provider
+ + b1: khai báo đường dẫn Uri có 2 cách
+```
+c1: lấy trong class định nghĩa sẵn
+        Uri uri = ContactsContract.CommonDataKinds.Phone.CONTENT_URI;
+        Uri uri1 = Telephony.Sms.Inbox.CONTENT_URI;
+C2: đường dẫn uri mặc định 
+Uri uri = Uri.parse("content://sms/sent")
+```
+[list uri](https://developer.android.com/reference/android/provider/package-summary.html)
+ * B2: lấy nội dung và trả về biến cursor 
+ ```
+Cursor cursor = getContentResolver().query(uri , null , null , null , null);
+```
+ * B3: Truy vấn để lấy dữ liệu phù hợp trên cursor
+```
+            String columnName = ContactsContract.Contacts.DISPLAY_NAME;
+            String columnPhone = ContactsContract.CommonDataKinds.Phone.NUMBER;
+            int indexColumnName = cursor.getColumnIndex(columnName);
+            int indexColumnPhone = cursor.getColumnIndex(columnPhone);
+            // lấy dữ liệu từ cột có index
+            String name = cursor.getString(indexColumnName);
+            String phone = cursor.getString(indexColumnPhone);
+    ------------------------------------
+ta cũng có thể truy vấn bằng tên cột cố định có trong cursor
+vd : getString(cursor.getColumnIndexOrThrow("body")
+
+----------------Để lấy tất cả các tên cột có trong Cursor ta có thể viết đoạn code sau-----------------
+        for (int i = 0; i < cursor.getColumnCount(); i++)
+        {
+            Log.v(tag, cursor.getColumnName(i).toString());
+        }
+```
+ngoài ra ta có thể tìm tên cột trên google
+vd: tên cột của sms [here](https://developer.android.com/reference/android/provider/Telephony.TextBasedSmsColumns.html)
+
+[code demo lấy dữ liệu từ provider](https://github.com/trantronghien/component_in_android/blob/master/ContentProvide/app/src/main/java/com/example/admin/contentprovide/Activitys/ShowContacts.java)
+
+[full project](https://github.com/trantronghien/component_in_android/tree/master/ContentProvide/app/src/main/java/com/example/admin/contentprovide)
 
 ==============================================================
 # 3. Intent là gì ?
