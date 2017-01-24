@@ -9,23 +9,40 @@
 
 # 1.  LayoutInflate là gì ?
 LayoutInflate là một component căn bản trên Android. LayoutInflate làm công việc chuyển mã từ một file layout xml lên view.
+* Có nhiều cách để gọi ra một thể hiện của LayoutInflate
+ * Gọi trực tiếp từ context ```LayoutInflater layoutInflater = (LayoutInflater)context.getSystemService(Context.LAYOUT_INFLATER_SERVICE)```
+ * Gọi method static từ lớp LayoutInflate ```ayoutInflater layoutInflater = LayoutInflater.from(context)```
+
+## cách thức LayoutInflate  hoạt động ?
+* LayoutInflater tiêu tốn thời gian vào các việc 
+***Đọc một xml view -> Tạo java object -> Set các thuộc tính (attributes) cho view -> Làm tương tự cho đến lớp con cuối cùng của view được inflate***
 
 ## dùng như thế nào ?
 * khởi tạo cho đối tượng view
-vd:  + View v = inflater.inflate(R.layout.layout_id, parrent_view)
-     + View v = inflater.inflate(R.layout.layout_id, parrent_view, is_attacth)
+vd:
+```View v = inflater.inflate(R.layout.layout_id, parrent_view)
+    View v = inflater.inflate(R.layout.layout_id, parrent_view, is_attacth)```
+
 * Gọi trực tiếp từ context
 LayoutInflater layoutInflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE)
 *Gọi method static từ lớp LayoutInflate
 LayoutInflater layoutInflater = LayoutInflater.from(context)
+
+### Sai lầm phổ biến với LayoutInflate
+
 * 2 phương thức của layoutInflater 
-1. inflate(int resource, ViewGroup root)
-2. inflate(int resource, ViewGroup root, boolean attachToRoot)
-Tham số đầu tiên resource trỏ đến layout muốn inflate vào view, Tham số thứ 2 là gốc của cả cây layout mà bạn muốn add view này vào. Khi attachToRoot được bật, view sẽ được gắn vào cây sau khi thực hiện inflate.
-* why ?
-Nếu view root null, ứng dụng bị crash.
-Nếu view root chưa được attach, view con cũng sẽ không được attach vào root
-Thuộc tính của cha không được quan tâm dẫn đến toàn bộ thuộc tính của root trong item con bị bỏ qua, layout bị dựng sai với mong muốn.</br>
+ * 1. inflate(int resource, ViewGroup root)
+ * 2. inflate(int resource, ViewGroup root, boolean attachToRoot)
+   + Tham số đầu tiên resource trỏ đến layout muốn inflate vào view.
+    + Tham số thứ 2 là gốc của cả cây layout mà bạn muốn add view này vào. 
+     + Khi attachToRoot được bật, view sẽ được gắn vào cây sau khi thực hiện inflate.
+
+* Hai tham số cuối dễ dẫn đến lỗi. Hệ thống sẽ tự động thêm view vào trong cây layout như một nốt cuối tuy nhiên trước tiên, nó sẽ phải kiểm tra root: xem có khác null không, được gắn chưa, kiểu layout là gì...
+nếu giải xử bank viết lệnh như  thế này ```1* inflater.inflater(R.layout.my_layout, null)``` nghĩa là cho phép view được tự động thêm vào trực tiếp mà bỏ qua bước quan trọng trên.
+* Lỗi xảy ra:
+ + Nếu view root null, ứng dụng bị crash.
+ + Nếu view root chưa được attach, view con cũng sẽ không được gắn vào root. Thuộc tính của cha không được quan tâm dẫn đến toàn bộ thuộc tính của root trong item con bị bỏ qua, layout bị dựng sai với mong muốn.</br>
+
 [link tham khảo](https://viblo.asia/cuasodayleo/posts/73KbvZnQvmWB)
 
 # 2. View và Group View là gì ?
