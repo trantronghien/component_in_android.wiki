@@ -1,6 +1,6 @@
 # Cơ Chế Lưu Cache trong android
 Android Sử dụng hai loại cơ chế
-+ LRU Cache(sử dụng trong  memory của ứng dụng) thường được lưu trong thư mục cache 
++ LRU Cache(sử dụng trong  memory của ứng dụng) 
  + LruCache(một đối tượng được android hỗ trợ để lưu cache thường được lưu cache image)
     ``` 
    int cacheSize = 4 * 1024 * 1024; // 4MiB
