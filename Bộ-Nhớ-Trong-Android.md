@@ -21,3 +21,5 @@ Cơ chế làm việc của LruCache theo cấu trúc Hàng đợi,LruCache lưu
 
 + Disk Cache(sử dụng bộ nhớ trong sdcard)
   + Disk Cache code được lấy từ hệ thống android ,giới hạn vùng nhớ này sẽ phụ thuộc và dung lương của sdcard , khi thêm dữ liệu vượt quá thì dữ liệu cũ sẽ được xóa và data mới sẽ được ghi vào . ex: Facebook Android uses Disk Cache . đối loại cache này người dùng có thể xóa bằng cách vào Settings>Manage Applications>App Name.
+
+[cache cho ảnh](https://viblo.asia/jollyjoker992/posts/DZrGNYyzvVB)
