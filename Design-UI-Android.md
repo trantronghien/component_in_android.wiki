@@ -87,3 +87,5 @@ set styles
         <item name="android:windowNoTitle">true</item>
     </style>
 ```
+
+### Lib GUI ![link](https://github.com/trantronghien/android_guides/wiki/Must-Have-Libraries)
