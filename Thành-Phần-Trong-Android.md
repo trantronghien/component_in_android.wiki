@@ -17,6 +17,7 @@
 
 
 
+
 ================================================
 
 * [3. Intent là gì ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#3-intent-l%C3%A0-g%C3%AC-)
@@ -45,13 +46,10 @@
  * [Vòng đời của Từng loại Sevices](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#v%C3%B2ng-%C4%91%E1%BB%9Di-c%E1%BB%A7a-t%E1%BB%ABng-lo%E1%BA%A1i-sevices)
  * Có 3 Loại Service
    * [UnBounded Service(Dịch vụ không bị ràng buộc)](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#1-unbounded-serviced%E1%BB%8Bch-v%E1%BB%A5-kh%C3%B4ng-b%E1%BB%8B-r%C3%A0ng-bu%E1%BB%99c)
-    * [Bound Service(Dịch vụ ràng buộc)]
-(https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#2bound-serviced%E1%BB%8Bch-v%E1%BB%A5-r%C3%A0ng-bu%E1%BB%99c)
-     * [Intent Service ?]
-(https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#3-intent-service-)
+    * [Bound Service(Dịch vụ ràng buộc)](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#2bound-serviced%E1%BB%8Bch-v%E1%BB%A5-r%C3%A0ng-bu%E1%BB%99c)
+     * [Intent Service ?](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#3-intent-service-)
  * [Service Asynchronously (Service không đồng bộ)](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#service-asynchronously-service-kh%C3%B4ng-%C4%91%E1%BB%93ng-b%E1%BB%99)
- * [Một Số Lưu ý về Service:]
-(https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#m%E1%BB%99t-s%E1%BB%91-l%C6%B0u-%C3%BD)
+ * [Một Số Lưu ý về Service:](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#m%E1%BB%99t-s%E1%BB%91-l%C6%B0u-%C3%BD)
 
 
 
