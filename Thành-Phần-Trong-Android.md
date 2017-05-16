@@ -79,12 +79,14 @@ Task là khả năng  thực hiện một công việc nào đó giữa các Ứ
 
 ==> sự khác nhau giữa getApplicationContext() , getBaseContext() , getContext() là:
 
-+ getApplicationContext(): Trả về context cho tất cả các Activity chạy trong ứng dụng.
++ getApplicationContext(): Trả về context cho tất cả các Activity chạy trong ứng dụng.(dùng đối với BroadcastReceiver or Service)
 + getBaseContext(): Nếu bạn muốn truy cập vào context từ một context khác trong ứng dụng mà bạn có thể thì sử dụng 
-+ getContext(): Trả lại context chỉ hiện tại của Activity chạy.
++ getContext(): Trả lại context chỉ hiện tại của Activity chạy mà view đó nằm trong Activity này.
 + getApplication(): chỉ dùng được trên lớp Activity và trong các lớp services, trong khi  getApplicationContext() được khai báo trong lớp Context.
++ getActionBar().getThemedContext(): 
 
 ==> mặc dù getApplicationContext() và getApplication() đều dùng được trong services nhưng không nên gọi getApplicationContext() trong services [link](http://stackoverflow.com/questions/5018545/getapplication-vs-getapplicationcontext)
+==> đối với fragment nên gán một context thông qua hàm onAttach(Context context)
 
 -------------------------------------------------------------------------------------------------------------------
 ## 1a. Context là gì . 
