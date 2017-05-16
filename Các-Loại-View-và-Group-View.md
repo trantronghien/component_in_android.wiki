@@ -20,8 +20,10 @@ LayoutInflate là một component căn bản trên Android. LayoutInflate làm c
 ## dùng như thế nào ?
 * khởi tạo cho đối tượng view
 vd:
-```View v = inflater.inflate(R.layout.layout_id, parrent_view)
-    View v = inflater.inflate(R.layout.layout_id, parrent_view, is_attacth)```
+```
+View v = inflater.inflate(R.layout.layout_id, parrent_view)
+View v = inflater.inflate(R.layout.layout_id, parrent_view, is_attacth)
+```
 
 * Gọi trực tiếp từ context
 LayoutInflater layoutInflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE)
@@ -50,22 +52,33 @@ nếu giải xử bank viết lệnh như  thế này ```1* inflater.inflater(R.
  view nhóm lại với nhau thành một **ViewGroup** , mỗi group view cũng đc coi là 1 View </br>
 
 ## **Một số loại Group View**
-```
+
 * LinearLayout
 * AbsoluteLayout
 * TableLayout
 * RelativeLayout
 * FrameLayout
 * ScrollView
-```
+
 ### Mô phỏng View
+
 ![view](https://cloud.githubusercontent.com/assets/13708331/19880871/85b4d192-a033-11e6-8c15-b0a878db0c7f.png)
 
 ![classview](https://cloud.githubusercontent.com/assets/13708331/17592985/91bb64ac-600e-11e6-8e11-8a0e2268f5e4.png)
 
-===================================================================================================
+==============================================================================
 # Một Số UI khác : 
 
 ## Fragment là gì ?
+
 Ta hiểu thế này Activity giống như 1 tấm bảng và Fragment giống như những miếng dán trên tấm bảng Activity đó , có thể dán nhiều miếng dán trên tấm bảng đó hoặc cho chúng dán chồng lên nhau 
-chuyển dữ liệu từ 1 fragment qua 1 fragment [xem trong Bundle how ](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#how--2) 
+chuyển dữ liệu từ 1 fragment qua 1 fragment 
+[xem trong Bundle how ](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#how--2) 
+
+### Một số vấn đề liên quan đến fragment 
+***Fragment Nested(Fragment lồng nhau)***
++ về bản chất fragment được thiết kế không dành cho mục đích lồng nhau.vấn đề ở đây là liệu 
+  + Gọi onActivityResult trong Nested Fragment được không ? 
+    + về bản chất thì không nhưng ta tự quản lý thì tất nhiên được [tham khảo ở đây](https://viblo.asia/ducdx/posts/AeJ1vOWVvkby)</br>
+===> từ khi Google đã update thư viện support v4, cho phép nested fragment có thể nhận trực tiếp callback từ onRequestPermissionResult() và onActivityResult
+
