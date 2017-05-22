@@ -2,7 +2,7 @@
  + 1 . [lib Gui](https://github.com/trantronghien/component_in_android/wiki/Design-UI-Android#lib-gui-) </br>
  + 2 . [Full-Screen Mode](https://github.com/trantronghien/component_in_android/wiki/Android-IU#1-full-screen-mode) </br>
  + 3 . [ActionBar](https://github.com/trantronghien/component_in_android/wiki/Android-IU#2-custom-actionbar)
- + 4 . [SVG / vector drawables trong Android](https://github.com/trantronghien/component_in_android/wiki/Android-IU#2-custom-actionbar)
+ + 4 . [SVG / vector drawables trong Android](https://github.com/trantronghien/component_in_android/wiki/Design-UI-Android#svg--vector-drawables-trong-android-)
 
 ======================================================================================================
 # 1. Full-Screen Mode
