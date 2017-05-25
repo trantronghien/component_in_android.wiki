@@ -82,3 +82,70 @@ chuyển dữ liệu từ 1 fragment qua 1 fragment
     + về bản chất thì không nhưng ta tự quản lý thì tất nhiên được [tham khảo ở đây](https://viblo.asia/ducdx/posts/AeJ1vOWVvkby)</br>
 ===> từ khi Google đã update thư viện support v4, cho phép nested fragment có thể nhận trực tiếp callback từ onRequestPermissionResult() và onActivityResult
 
+***Làm Gửi Dữ liệu từ activity sang cho fragment***
++ Cách 1:
+```
+Activity:
+Bundle bundle = new Bundle();
+        String myMessage = "dũ liệu cần gửi";
+        bundle.putString("message", myMessage );
+        FragmentClass fragInfo = new FragmentClass();
+        fragInfo.setArguments(bundle);
+        transaction.replace(R.id.fragment_single, fragInfo);
+        transaction.commit(); 
+
+Fragment:
+
+ @Override 
+        public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        Bundle bundle = this.getArguments();
+        String myValue = bundle.getString("message");
+        // or
+        String myValue = this.getArguments().getString("message");
+        ... 
+        ... 
+        ... 
+        } 
+```
+
+***Callback từ Activity cho fragment***
++ b1: lấy ra thực thể của fragment cần đặt callback từ activity quản lý fragment đó ==> getFragmentById() or getFragmentByTag()
+
++ b2: ép kiểu đúng fragment cần callback 
+
++ b3: gọi hàm(callback) cần callback bên fragment.
+
+***Sử dụng interface để callback từ actitity khi quay lại với fragment***
+```
+Activity:
+
+DataReceivedListener listener; 
+public void setDataReceivedListener(DataReceivedListener listener){ 
+     this.listener=listener; 
+} 
+public interface DataReceivedListener{ 
+    void onReceived(int requestCode, int resultCode, Intent data)
+} 
+
+Fragment Class:
+
+public class fragment extends Fragments extends yourActivityClassName.DataReceivedListener{ 
+    @override 
+    void onReceived(int requestCode, int resultCode, Intent data){
+ 
+    } 
+} 
+  onViewCreated(...){ 
+      ((yourActivityName)getActivity()).setDataReceivedListener(this); 
+  }
+
+in Acitivity class:
+
+  @Override 
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+          super.onActivityResult(requestCode, resultCode, data);
+          if(listener!=null){ 
+          listener.onActivityResult(requestCode,resultCode,data);
+    }   
+```
+ 
