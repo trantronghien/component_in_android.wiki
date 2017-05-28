@@ -1,7 +1,19 @@
-# Cơ Chế Lưu Cache trong android
-Android Sử dụng hai loại cơ chế
-+ LRU Cache(sử dụng trong  memory của ứng dụng) 
- + LruCache(một đối tượng được android hỗ trợ để lưu cache thường được lưu cache image)
+# Có 3 vùng nhớ để lưu trữ file dữ liệu trong android
+## 1. Internal Storage
+
+## 2. External Storage
+
+## 3. Saving Cache Files
+Cơ Chế Lưu Cache trong android Android Sử dụng hai loại cơ chế
+### LRU Cache(sử dụng trong  memory của ứng dụng và Store)
+ #### Cache internal:
+```
+```
+
+ #### Cache External:
+```
+```
+### LruCache(một đối tượng được android hỗ trợ để lưu cache thường được lưu cache image)
     ``` 
    int cacheSize = 4 * 1024 * 1024; // 4MiB
    LruCache<String, Bitmap> bitmapCache = new LruCache<String, Bitmap>(cacheSize) {
