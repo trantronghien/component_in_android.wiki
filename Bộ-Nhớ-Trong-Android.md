@@ -8,11 +8,54 @@ Cơ Chế Lưu Cache trong android Android Sử dụng hai loại cơ chế
 ### LRU Cache(sử dụng trong  memory của ứng dụng và Store)
  #### Cache internal:
 ```
+
+String filename = "myfile";
+String string = "Hello world!";
+FileOutputStream outputStream;
+File file = new File(context.getFilesDir(), filename);
+try { 
+  outputStream = openFileOutput(filename, Context.MODE_PRIVATE);
+  outputStream.write(string.getBytes());
+  outputStream.close();
+} catch (Exception e) {
+  e.printStackTrace();
+}
+// Nếu bạn cần bộ nhớ cache một số tệp, bạn nên sử dụng createTempFile()
+public File getTempFile(Context context, String url) {
+    File file;
+    try { 
+        String fileName = Uri.parse(url).getLastPathSegment();
+        file = File.createTempFile(fileName, null, context.getCacheDir());
+    } catch (IOException e) {
+        // Error while creating file 
+    } 
+    return file;
+} 
 ```
 
  #### Cache External:
 ```
+/* kiểm tra xem bộ nhớ ngoài có khả dụng không */ 
+public boolean isExternalStorageWritable() { 
+    String state = Environment.getExternalStorageState();
+    if (Environment.MEDIA_MOUNTED.equals(state)) {
+        return true; 
+    } 
+    return false; 
+} 
+/* kiểm tra bộ nhớ ngoài có đọc đc không */ 
+public boolean isExternalStorageReadable() { 
+    String state = Environment.getExternalStorageState();
+    if (Environment.MEDIA_MOUNTED.equals(state) ||
+        Environment.MEDIA_MOUNTED_READ_ONLY.equals(state)) {
+        return true; 
+    } 
+    return false; 
+} 
 ```
+
++ lưu ý rằng dữ liệu cache lưu trong nhớ ngoài không được xóa khi gỡ ứng dụng trừ khi lưu nó vào thư mục với hàm **getExternalFilesDir()** .
+
 ### LruCache(một đối tượng được android hỗ trợ để lưu cache thường được lưu cache image)
     ``` 
    int cacheSize = 4 * 1024 * 1024; // 4MiB
