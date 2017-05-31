@@ -1,5 +1,6 @@
-#Menu 
+# Menu 
  1. [AsyncTask](https://github.com/trantronghien/component_in_android/wiki/%C4%90a-Ti%E1%BA%BFn-Tr%C3%ACnh-Trong-Android#1-asynctask-)
+ 1. [Thread và Handle](https://github.com/trantronghien/component_in_android/wiki/%C4%90a-Ti%E1%BA%BFn-Tr%C3%ACnh-Trong-Android#1-asynctask-)
 
 # Một số So Sánh Liên Quan Đến Thread
 ![so sanh thread](https://cloud.githubusercontent.com/assets/13708331/22103639/8395706e-de6e-11e6-96f4-d5b1b485c495.png)
@@ -80,3 +81,44 @@ public class MyFragments extends Fragment implements AsyncResponse
 
 # 2. Handler  và Thread ?
 
+## Thread ?
++ Cũng giống như trong các hệ điều hành khác, trong Android mỗi thread là một đơn vị thực thi song song
+
+## Handler ?
++ Handler là 1 đối tượng **gắn với 1 instance message queue** của 1 thread nào đấy. Các thread implement message queue (Looper) của android thì nó sẽ là 1 vòng lặp vô hạn, get từng message và xử lí tương ứng. (Handler giống như người đưa thư trung gia giữa Thread này với Thread kia)
+
+## Một Số lưu ý:
++ Khi một **tiến trình** được tạo cho một ứng dụng, **main thread** hay còn gọi là UI thread của tiến trình được dành **riêng** để chạy một **message** queue. Vì vậy ta có sẵn message queue này rồi. Nên khi ta post 1 runnable, send 1 message thì có nghĩa ta đã gắn 1 message vào queue của main thread. Khi main thread gặp message này thì sẽ xử lí tương ứng thôi khác với Thread do bạn định nghĩa.
++ Còn bạn muốn thread của bạn dùng được handler này giống như Main thread thì phải new Handler() ở giữa cặp câu lệnh.
+```
+run(){
+    Looper.prepared();
+    handler = new Handler();
+    Looper.loop();
+}
+```
++ Còn khi này bạn chỉ cần sử dụng instance handler bằng các method như _handler.post(); handler.sendMesssage()_ thì nó sẽ chạy trên thread bạn tự định nghĩa chứ k phải main thread nữa
+### Tại sao phải sử dụng Handle.
++ xếp lịch cho các message và runnable cần được thực thi vào thời điểm nào đó trong tương lai.
++ xếp hàng một action cần thực hiện tại một thread khác.
+
+```
+ Runnable runnable = new Runnable() {
+            @Override
+            public void run() {
+                for (int i = 0; i <= 10; i++) {
+                    final int value = i;
+                     doFakeWork();
+                    progress.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            text.setText("Updating");
+                            progress.setProgress(value);
+                        }
+                    });
+                }
+            }
+        };
+        new Thread(runnable).start();
+```
++ 1 thread nhờ Handler gửi qua thread kia nhận và ngược lại , 1 thread gửi và 1 thread nhận 
