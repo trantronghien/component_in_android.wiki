@@ -122,3 +122,5 @@ run(){
         new Thread(runnable).start();
 ```
 + 1 thread nhờ Handler gửi qua thread kia nhận và ngược lại , 1 thread gửi và 1 thread nhận 
+
+![handle](https://cloud.githubusercontent.com/assets/13708331/26630828/a23c7694-4632-11e7-8764-7f5d50d75ad8.png)
