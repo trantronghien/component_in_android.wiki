@@ -1,5 +1,10 @@
-
-# Strings
+# Menu:
++ I. [String](https://github.com/trantronghien/component_in_android/wiki/Res-Value-Trong-Android#strings) 
++ II. [Color](https://github.com/trantronghien/component_in_android/wiki/Res-Value-Trong-Android#color)
++ III. [Style](https://github.com/trantronghien/component_in_android/wiki/Res-Value-Trong-Android#style)
++ IV. [Dimens](https://github.com/trantronghien/component_in_android/wiki/Res-Value-Trong-Android#dimens)
++ V. [Other](https://github.com/trantronghien/component_in_android/wiki/Res-Value-Trong-Android#other)
+# I. Strings
 ## Định dạng
 ```
 <string name="login_welcome_back"> з поверненням %s</string>
@@ -41,3 +46,5 @@ textView.setText(Html.fromHtml(getString(R.string.html_text)));
 # Style
 
 # Dimens
+
+# Other
