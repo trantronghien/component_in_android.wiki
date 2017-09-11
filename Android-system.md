@@ -2,7 +2,7 @@
 
 * [khi boot android](https://github.com/trantronghien/component_in_android/wiki/Android-system#khi-boot-android)
 * [Sơ Đồ Kiến Trúc Android](https://github.com/trantronghien/component_in_android/wiki/Android-system#s%C6%A1-%C4%90%E1%BB%93-ki%E1%BA%BFn-tr%C3%BAc-android)
-  + [Nhân Linux (Linux kernel)](https://github.com/trantronghien/component_in_android/wiki/Android-system#1-nh%C3%A2n-linux-linux-ke)
+  + [Nhân Linux (Linux kernel)](https://github.com/trantronghien/component_in_android/wiki/Android-system#1-nh%C3%A2n-linux-linux-kernel)
   + [Thư viện Android (Android libraries) và Android Runtime](https://github.com/trantronghien/component_in_android/wiki/Android-system#2-th%C6%B0-vi%E1%BB%87n-android-android-libraries-v%C3%A0-android-runtime)
   + [Application Framework](https://github.com/trantronghien/component_in_android/wiki/Android-system#3-application-framework)
   + [Ứng dụng (applications)](https://github.com/trantronghien/component_in_android/wiki/Android-system#4--%E1%BB%A8ng-d%E1%BB%A5ng-applications)
