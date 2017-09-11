@@ -113,7 +113,7 @@ Trong android có hai nhóm context:
 ### Mô phỏng 
 ![context](https://cloud.githubusercontent.com/assets/13708331/17592980/8fd5e6d0-600e-11e6-84ad-f6c85f0569ee.png)
 
-============================================================================
+--------------------------------------------------------
 # 2. Content Provider ?
 * Content provider là một thành phần để quản lý truy cập dữ liệu trong hệ thống android
 * Content Provider hoạt động rất giống với một cơ sở dữ liệu, bạn có thể truy vấn, chỉnh sửa nội dung, cũng như là thêm xóa các nội dung sử dụng các phương thức: insert(), update(), delete(), query().
@@ -202,7 +202,7 @@ vd: tên cột của sms [here](https://developer.android.com/reference/android/
 
 [full project](https://github.com/trantronghien/component_in_android/tree/master/ContentProvide/app/src/main/java/com/example/admin/contentprovide)
 
-==============================================================
+---------------------------------------------
 # 3. Intent là gì ?
 * Intent là một cơ cấu cho phép **truyền thông điệp** giữa các thành phần của 1 ứng dụng và giữa các ứng dụng với nhau.
 
@@ -315,7 +315,7 @@ public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle sa
 
 ```
 
-=================================================
+-----------------------------------------------
 # Intent Filter là gì ?
 Activity, Service và BroadCast Receiver sử dụng Intent Filter để thông báo cho hệ thống biết các dạng Intent không xác định mà nó có thể xử lý. Nói cách khác,**Intent Filter là bộ lọc Intent, chỉ cho những Intent được phép đi qua nó**
 
@@ -336,7 +336,7 @@ Intent Filter mô tả khả năng của component định nghĩa nó. Khi hệ 
 ```
 _andoid:scheme_ Từ khóa này cho biết protocol (giao thức) để xử lý dữ liệu trong URI. Nói 1 cách đơn giản thì nó là kiểu của dữ liệu. 1 số kiểu khác như http, https, fpt, content...
 
-==============================================================================
+----------------------------------------------------
 
 # Bundle là gì ?
 Hiểu nôm na thì Bundle giống như kiện hàng bưu điện gồm có hàng và nhãn mác ghi thông tin bên ngoài. gói dữ liệu lại và gắn nhãn 
@@ -376,7 +376,7 @@ vd :
 
  [Parcelable](https://github.com/trantronghienit/Parcelable-Serializable-trong-Java-Androi)
 
-=================================================================================================
+--------------------------------------------------------------------------
 # 4.BroadcastReceiver ?
 ![onreceice](https://cloud.githubusercontent.com/assets/13708331/17920635/e7f96a12-69ff-11e6-8dc3-31e348f9865d.jpg)
 
@@ -529,7 +529,7 @@ tất nhiên là có Intent Trong Broadcast receiver dùng để broadcasting s�
 * Hãy chắc chắn rằng các broadcast mà bạn gửi không nhận được từ các application khác. Hãy chỉ định hạn chế (limitation) để broadcast chỉ có thể nhận trong application của bạn.
 * Cũng giống như thế khi đăng ký một receiver, hãy chắc chắn rằng bạn không nhận các broadcast của các applications khác.
 
-===================================================================================================
+----------------------------------------------------------
 # 5.Notification ?
 + Notification là dạng thông báo xuất hiện ở phần trên cùng của màn hình
 ![maxresdefault](https://cloud.githubusercontent.com/assets/13708331/22055194/88dcde28-dd8c-11e6-906a-3199f4c7efb8.jpg)
