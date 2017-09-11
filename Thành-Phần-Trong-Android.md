@@ -219,9 +219,9 @@ vd :
 
 ### * Ngoài ra còn có 1 số thuộc tính mà ta có thể bổ sung vào Intent:
 
-> * category: bổ sung thêm thông tin cho action của Intent. VD: CATEGORY_LAUNCHER thông báo sẽ thêm vào Launcher như là một ứng dụng top-level .
+> * category: bổ sung thêm thông tin cho action của Intent. VD: CATEGORY_LAUNCHER thông báo sẽ thêm vào Launcher như là một ứng dụng top-level. Giúp Android system lọc và bỏ bớt các ứng dụng không liên quan ra. Chẳng hạn, bạn muốn gửi intent sang một ứng dụng liên quan tới giọng nói, mà bạn không biết tên package hay bạn muốn người dùng lựa chọn ứng dụng ưa thích của họ nếu trên thiết bị họ có nhiều ứng dụng giọng nói, thì bạn nên bao gồm CATEGORY_VOICE trong intent, để tránh việc xuất hiện thêm các ứng dụng về email, phát nhạc, xem ảnh có thể hiện ra trong bảng chọn (nếu có).
 
-> * type: chỉ rõ kiểu của data. 
+> * type: chỉ rõ kiểu của data. ví dụ chúng ta chỉ muốn chọn kiểu hình ảnh thôi thì type ý nghĩa là nói (Ê máy ơi, mày chỉ hiện các ứng dụng về ảnh ra thôi nhé).
 
 > * component: chỉ rõ thành phần sẽ nhận và xử lý intent. Khi thuộc tính này được xác định thì các thuộc tính khác sẽ trở thành thuộc tính phụ.
 
