@@ -3,8 +3,19 @@
  1. [Thread và Handle](https://github.com/trantronghien/component_in_android/wiki/%C4%90a-Ti%E1%BA%BFn-Tr%C3%ACnh-Trong-Android#1-asynctask-)
 
 # Một số So Sánh Liên Quan Đến Thread
-![so sanh thread](https://cloud.githubusercontent.com/assets/13708331/22103639/8395706e-de6e-11e6-96f4-d5b1b485c495.png)
 
+<table>
+<thead>
+<tr><th>Tiêu chí so sánh</th><th>Thread</th><th>Handler</th><th>Asyntask</th><th>Service</th><th>IntentService</th></tr>
+</thead>
+<tbody>
+<tr><td>Mục đích</td><td>- Sử lý task lâu,chậm  + xử lý multtask</td><td>- Là thành phần giao tiếp giữa UI và backgroud thread</td><td>- Sinh ra với sứ mệnh thay thế cho Thread và Handler với các task nhỏ</td><td>Không cần UI  - Không nên thực hiện các task lớn mà nên thực hiện các task nhỏ nhưng thời gian thực hiện lâu</td><td>Xử lý long task mà không cần giao tiếp UI  - Nếu cần giao tiếp thì sử dụng thông qua Handler hoặc Broadcast Intent</td></tr>
+<tr><td>Được gọi từ</td><td>Bất kỳ Thread nào</td><td>Mainthread</td><td>MainThread</td><td>Bất kỳ Thread nào</td><td>MainThread ( Intent được nhận trên mainthread  sau đó sẽ được thực hiện trên worder Thread)</td></tr>
+<tr><td>Chạy trên</td><td>thread riêng</td><td>MainThread</td><td>WorkerThread ,có thể giao tiếp với UI qua các methods</td><td>Mainthread</td><td>thread riêng</td></tr>
+<tr><td>Hàm gọi</td><td>Start()</td><td>thông qua Message</td><td>execute()</td><td>onStartService</td><td>Intent</td></tr>
+<tr><td>Khả năng can thiệp, khó khăn gặp phải</td><td>Phải quản lý Thread, Code lằng nhằng,khó hiểu</td><td></td><td>Một instance chỉ được thực thi một lần , nên gọi và thực thi ở mainthread</td><td>có thể block UI</td><td>Không thể chạy song song, nếu nhiều Intent sẽ được đưa lên hàng đợi của Thread</td></tr>
+</tbody>
+</table>
 
 
 # 1. AsyncTask ?
