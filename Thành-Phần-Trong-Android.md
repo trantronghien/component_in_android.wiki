@@ -51,6 +51,7 @@
  * [Service Asynchronously (Service không đồng bộ)](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#service-asynchronously-service-kh%C3%B4ng-%C4%91%E1%BB%93ng-b%E1%BB%99)
  * [Một Số Lưu ý về Service:](https://github.com/trantronghien/component_in_android/wiki/Th%C3%A0nh-Ph%E1%BA%A7n-Trong-Android#m%E1%BB%99t-s%E1%BB%91-l%C6%B0u-%C3%BD)
 
+* Remote Service (unbound)
 
 
 # 1. Activity ?
@@ -857,6 +858,11 @@ try {
     }
 }
 ```
+
+
+# Remote Service là gì ?
++ là 1 service cho phép 1 bất kì ứng dụng nào đó gọi nó để thực hiện 1 công việc nào đó. 
+ 
 
 ### Một Số Lưu ý:
 + Kích Hoạt Từ : 
