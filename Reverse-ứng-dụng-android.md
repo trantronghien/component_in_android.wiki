@@ -26,3 +26,14 @@ Decode và chỉnh sửa --> rebuild file apk --> Sign and verify app by keystor
 
 + zipalign:   Đường dẫn mặc định chứa zipalign:  `C:\Users\{user_name}\AppData\Local\Android\Sdk\build-tools\30.0.2>`
   + cmd:  `zipalign 4 <app_name>.apk <app_name_final>.apk`
+
+# Sử dụng tool ApkStudio để Reverse apk
++ Download [link](https://github.com/vaibhavpandeyvpz/apkstudio/releases)
++ Cài đặt pluggin
+![](https://github.com/trantronghien/component_in_android/blob/master/reverse_apk/apkstudio-install-pluggin.png)
++ decode
+![](https://github.com/trantronghien/component_in_android/blob/master/reverse_apk/apkstudio-decode.png)
++ rebuild
+![](https://github.com/trantronghien/component_in_android/blob/master/reverse_apk/apkstudio-rebuild.png)
++ sign the app
+![](https://github.com/trantronghien/component_in_android/blob/master/reverse_apk/apkstudio-sign.png)
