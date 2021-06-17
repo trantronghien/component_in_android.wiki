@@ -1,4 +1,4 @@
-# 
+# Frida Framework
 + Frida là một framework giúp bạn chèn được các đoạn mã vào một ứng dụng đang được cài trên thiết bị, giúp bạn có thể nắm được các luồng hoạt động của ứng dụng làm cho việc pentest trở nên dễ dàng hơn rất nhiều.
 
 ## Cách thức hoạt động
@@ -11,13 +11,38 @@
 ## Cài đặt frida trên Android:
 kiểm tra kiến trúc thiết bị để download frida-server
 ```adb shell getprop ro.product.cpu.abi``` kiểm tra kiến trúc thiết bị để download đúng phiên bản frida [https://github.com/frida/frida/releases](link)
+
 ### Cài trên thiết bị Non Root 
 + trên thiết bị không root thì chúng ta chỉ có cách inject `frida-gadget` vào ứng dụng sau đó khởi chạy ứng dụng và lúc này server-frida chỉ hoạt động độc lập trên ứng dụng cần debug.
+
 + flow:
 ![](https://github.com/trantronghien/component_in_android/blob/master/frida_src/injection-frida-gadget-apk.png)
++ các bước thực hiện:
+ + Download: Tìm kiếm đúng với từ `frida-gadget` theo kiến trúc của máy android và giải nén và rename `libfrida-gadget.so`
+ + Decode [tham khảo](https://github.com/trantronghien/component_in_android/wiki/Reverse-%E1%BB%A9ng-d%E1%BB%A5ng-android)
+ + inject vào file apk copy vào folder <folder_decode>/lib/<kiến trúc của máy>/libfrida-gadget.so sau đó load file `libfrida-gadget.so` bằng cách sửa file `.smali` chúng ta phải xác định rằng activity nào được chạy đầu tiên ví ở đây là LoginActivity
+ ```
+.method constructor <init>(Lcom/some/packet/activity/LoginActivity;)V
+    .locals 0
+    ....
 
+    # Thêm 2 dòng này ở đây
+    const-string v0, "frida-gadget"
+    invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
+
+    return-void
+.end method
+ ```
++ Rebuild APK: [tham khảo](https://github.com/trantronghien/component_in_android/wiki/Reverse-%E1%BB%A9ng-d%E1%BB%A5ng-android)
++ Cài đặt ứng dụng đã Rebuild khởi chạy 
++ Thử nghiệm với một số lênh ở Frida Client (PC)
+```
+frida-ls-devices   --> check frida-server đã start chưa và kiểm tra devices kết nối 
+frida-trace -i "open" -U -f <package_name_app_start_frida>  --> tracking open 
+frida -U -f <package_name_app_start_frida>   ---> Với thông số -U là kết nối USB
+```
 ### Cài trên thiết bị Android Root
-+ download Frida Server -> [https://github.com/frida/frida/releases](link). Tìm kiếm đúng với từ frida-server theo kiến trúc của máy android download về PC
++ download Frida Server -> [https://github.com/frida/frida/releases](link). Tìm kiếm đúng với từ `frida-server` theo kiến trúc của máy android download về PC
 + giải nén file download sửa lại tên `frida-server`
 + copy vào android `adb push frida-server /data/local/tmp`
 + cấp quyền: adb shell chmod 777 /data/local/tmp/frida-server
@@ -26,3 +51,41 @@ kiểm tra kiến trúc thiết bị để download frida-server
 
 ### Một số cmd của frida
 ![](https://github.com/trantronghien/component_in_android/blob/master/frida_src/frida-example-cmd.jpg)
+
+### sử dụng
++ inject debug code vào frida-server tôi sử dụng 1 file python loader -> load và exec file `script.js`
+```
+import frida, sys
+import os
+
+def on_message(message, data):
+    if message['type'] == 'send':
+        print("[*] {0}".format(message['payload']))
+    else:
+        print(message)
+scriptFile = "script.js"  # file name scrip hooking
+if os.path.isfile(scriptFile) != True:
+    print('=== File scrip not exists === ') 
+
+jscode = open(scriptFile).read()
+
+# process package name attach and connect by usb
+device = frida.get_usb_device()
+process = device.attach('rad.fpt.opennet')  
+script = process.create_script(jscode)
+script.on('message', on_message)
+print('[*] Running CTF')
+script.load()
+sys.stdin.read()
+``` 
++ và một file javascript
+```
+Java.perform(function () { 
+    var context = Java.use('android.app.ActivityThread').currentApplication().getApplicationContext();
+
+    Java.scheduleOnMainThread(function() {
+            var toast = Java.use("android.widget.Toast");
+            toast.makeText(Java.use("android.app.ActivityThread").currentApplication().getApplicationContext(), Java.use("java.lang.String").$new("This is works!"), 1).show();
+    });
+});
+```
