@@ -1,5 +1,5 @@
 # Với android emulator 
-+ Đường dẫn: `C:\Users\trant\AppData\Local\Android\Sdk\emulator`
++ Đường dẫn: `C:\Users\<user>\AppData\Local\Android\Sdk\emulator`
 
 ## Các bước thực hiện
 + Bước 1: Mở máy ảo bằng lệnh  `emulator -avd <avd name> -writable-system`
