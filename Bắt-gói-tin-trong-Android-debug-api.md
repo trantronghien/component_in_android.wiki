@@ -32,4 +32,17 @@
 ### Chọn ứng dụng muốn debug
 + Vào XposedInstaller -> module -> chọn SSLUnpinning Modude -> ở đây chọn ứng dụng cần debug
 ![](https://github.com/trantronghien/component_in_android/raw/master/bypass_ssl/select_app_debug.png)
+# Đối với các thiết bị không rool
+
+## Các bước thực hiện
+
+### Reversing app
+
+### Điều chỉnh debug cho file APK
+
+### Build file apk đã điều chỉnh
+
+### Cài đặt proxy và burn chứng chỉ charles
+
+### charles lắng nghe gói tin
 
