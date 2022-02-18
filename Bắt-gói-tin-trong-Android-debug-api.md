@@ -1,10 +1,12 @@
-# Yêu cầu:
+# Đối với các thiết bị root
+
+## Yêu cầu:
 + thiết bị android rooded
 + XposedInstaller --> [download](https://forum.xda-developers.com/attachments/xposedinstaller_3-1-5-apk.4393082/)
 + Ứng dụng quản lý quyền Root ví dụ như **magisk manager**, Superuser
 + Trình bắt gói tín qua proxy:  **Burn suide**
 
-# Các bước thực hiện
+## Các bước thực hiện
 ### Config proxy qua ứng dụng Burn suide:
 + chọn proxy -> options --> bấm add -> điền port bypasss (8889) tùy --> chọn ip máy pc lắng nghe
 ![](https://github.com/trantronghien/component_in_android/raw/master/bypass_ssl/proxy.png)
