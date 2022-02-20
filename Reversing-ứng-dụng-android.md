@@ -37,3 +37,5 @@ Decode và chỉnh sửa --> rebuild file apk --> Sign and verify app by keystor
 ![](https://github.com/trantronghien/component_in_android/blob/master/reverse_apk/apkstudio-rebuild.png)
 + sign the app
 ![](https://github.com/trantronghien/component_in_android/blob/master/reverse_apk/apkstudio-sign.png)
+
+# tool APKRepatcher hỗ trợ Reverse view và edit java code
