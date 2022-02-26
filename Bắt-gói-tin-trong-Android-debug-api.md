@@ -41,13 +41,40 @@
 
 ## Các bước thực hiện
 
-### Reversing app
+### Reversing app [hướng dẫn](https://github.com/trantronghien85/component_in_android/wiki/Reversing-%E1%BB%A9ng-d%E1%BB%A5ng-android)
 
-### Điều chỉnh debug cho file APK
+### Điều chỉnh debug network cho file APK
++ file `manifest`
+```
+<?xml version="1.0" encoding="utf-8"?>
+<manifest ... >
+    <application android:networkSecurityConfig="@xml/network_security_config"
+                    ... >
+        ...
+    </application>
+</manifest>
+```
++ file `network_security_config`
 
-### Build file apk đã điều chỉnh
+```
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
+```
 
-### Cài đặt proxy và burn chứng chỉ charles
 
-### charles lắng nghe gói tin
+### Build file apk đã điều chỉnh [hướng dẫn](https://github.com/trantronghien85/component_in_android/wiki/Reversing-%E1%BB%A9ng-d%E1%BB%A5ng-android)
+
+### Cài đặt proxy và burn chứng chỉ của các phần mềm proxy để bắt gói tin ví dụ như (charles, mitmproxy)
++ cài đặt proxy trên android [link](https://github.com/trantronghien85/component_in_android/wiki/B%E1%BA%AFt-g%C3%B3i-tin-trong-Android-debug-api/_edit#c%C3%A0i-%C4%91%E1%BA%B7t-proxy-tr%C3%AAn-android)
++ download và cài đặt chứng chỉ của từng phần mềm proxy sử dụng để bắt gói tin ví dụ sau khi cài đặt proxy thì vào link tương ứng dưới đây để download và cài đặt proxy:
+  + charles: http://chls.pro/ssl
+  + mitmproxy : http://mitm.it/
+### mở phần mềm proxy lắng nghe gói tin
 
