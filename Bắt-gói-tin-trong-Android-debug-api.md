@@ -81,3 +81,25 @@
   + mitmproxy : http://mitm.it/
 ### mở phần mềm proxy lắng nghe gói tin
 
+# Cài đặt System CA Certificate trên Android Emulator
+
+### Yêu cầu:
++ file chứng chỉ cần cài đặt `.cer` `đã được đổi tên theo mã băm` -> [doc](https://docs.mitmproxy.org/stable/howto-install-system-trusted-ca-android/#2-rename-certificate)
++ cài đặt biến môi trường android `adb `và có `platform-tools`
+Chú ý:
++ Đường dẫn adb:
+ > + linux: `/home/<your_user_name>/Android/Sdk/platform-tools/adb`
+ > + windows: `%localappdata%/Android/Sdk/platform-tools/adb`
++ Đường dẫn emulator:
+ > + linux:` /home/<your_user_name>/Android/Sdk/platform-tools/emulator` 
+ > + windows: `%localappdata%/Android/Sdk/platform-tools/emulator `
+### Thực hiện: mục đích copy file chứng chỉ vào `/system/etc/security/cacerts/`
+
++ List your AVDs:` emulator -list-avds` (If this yields an empty list, create a new AVD in the Android Studio AVD Manager)
++ Start the desired AVD: `emulator -avd <avd_name_here> -writable-system` (add `-show-kernel` flag for kernel logs)
++ restart adb as root: `adb root`
++ disable secure boot verification (đối với sdk >= 29): `adb shell avbctl disable-verification`
+perform remount of partitions as read-write: `adb remount`. (If adb tells you that you need to reboot, reboot again `adb reboot` and run `adb remount` again.)
++ push your renamed certificate from step 2: `adb push <path_to_certificate> /system/etc/security/cacerts`
++ set certificate permissions: `adb shell chmod 664 /system/etc/security/cacerts/<name_of_pushed_certificate>`
++ reboot device: `adb reboot`
