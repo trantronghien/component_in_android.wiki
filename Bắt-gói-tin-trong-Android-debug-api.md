@@ -37,11 +37,14 @@
 ## Dùng Httpcanary
 + vì là bản APK nền cài đặt trực tiếp trên máy, đối với máy root chỉ cấp quyền cho ứng dụng sẽ bypass ssl bất kỳ ứng dụng nào nhé. link cài đăt [link](https://apkpure.com/vn/httpcanary-%E2%80%94-http-sniffer-capture-analysis/com.guoshi.httpcanary)
 
+## Dùng frida framework
+
+***
+
 # Đối với các thiết bị không root
 
-## Các bước thực hiện
-
-### Reversing app [hướng dẫn](https://github.com/trantronghien85/component_in_android/wiki/Reversing-%E1%BB%A9ng-d%E1%BB%A5ng-android)
+## Reversing app
+### decompile app [hướng dẫn](https://github.com/trantronghien85/component_in_android/wiki/Reversing-%E1%BB%A9ng-d%E1%BB%A5ng-android)
 
 ### Điều chỉnh debug network cho file APK
 + file `manifest`
