@@ -19,6 +19,8 @@
   - **join()**:  Khi gọi hàm join() này thì tiến trình phải đợi coroutine này chạy xong task của mình rồi mới chạy tiếp, rất hữu ích khi cần chạy đồng bộ với các task coroutine ở các thread khác nhau 
 
 + Có những loại job nào
+  - **SupervisorJob** : coroutine con **xảy ra Exception** thì các coroutine khác **vẫn tiếp tục chạy **
+  - **Job** : coroutine con **xảy ra Exception** thì các coroutine con khác **bị stop**
 
 ### Dispatcher
 + Quyết định thread nào mà coroutine sẽ chạy trên đó.
@@ -30,7 +32,6 @@
   -  **newFixedThreadPoolContext(3, "name_thread")**: sử dụng 3 threads trong shared background thread pool
 
 ### CoroutineExceptionHandler (xử lý lỗi trong Coroutine)
-
 
 ### Một số coroutine builder extention funtion của CoroutineScope
 + **launch { }**: trả về 1 job
