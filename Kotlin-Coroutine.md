@@ -38,7 +38,7 @@
 + **async { }**: trả về Deferred
 
 ### Một số coroutine builder hữu ích
-+ **withContext{}** : sử dụng khi muốn chuyển sang context với thread khác như sau
+> #### **withContext{}** : sử dụng khi muốn chuyển sang context với thread khác như sau
 ```
 GlobalScope.launch(Dispatchers.IO) {
     // do background task
@@ -47,9 +47,9 @@ GlobalScope.launch(Dispatchers.IO) {
    }
 }
 ```
-+ **supervisorScope {}** : khi không sử dụng SupervisorJob() nhưng muốn các coroutine thực hiện theo cơ chế job này có thể đọc thêm SupervisorJob() 
-+ **runBlocking{}**: trong trường hợp bạn muốn coroutine chạy blocking thread (chạy tuần tự) thì dùng nó là phù hợp
-+ **launch{}** : Tạo ra coroutine scopce block
+> #### **supervisorScope {}** : khi không sử dụng SupervisorJob() nhưng muốn các coroutine thực hiện theo cơ chế job này có thể đọc thêm SupervisorJob() 
+> #### **runBlocking{}**: trong trường hợp bạn muốn coroutine chạy blocking thread (chạy tuần tự) thì dùng nó là phù hợp
+> #### **launch{}** : Tạo ra coroutine scopce block
 
 
 ### Tổng hợp
