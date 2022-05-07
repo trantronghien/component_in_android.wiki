@@ -6,7 +6,7 @@
 ![](https://github.com/trantronghien85/component_in_android/raw/master/Coroutine/what-is-Coroutine.jpg)
 
 # Coroutines Context
-+ một context gồm: **job, Dispatcher, CoroutineExceptionHandler ,CoroutineName, NonCancellable**
++ một context gồm: **job, Dispatcher, CoroutineExceptionHandler, CoroutineName, NonCancellable**
 + mỗi Coroutines đều **có 1 Coroutines Context tương ứng** và
 
 ![](https://github.com/trantronghien85/component_in_android/raw/master/Coroutine/Coroutines-Context.png)
@@ -38,7 +38,8 @@
 + **async { }**: trả về Deferred
 
 ### Một số coroutine builder hữu ích
-> #### **withContext{}** : sử dụng khi muốn chuyển sang context với thread khác như sau
+> #### withContext{}
+ + sử dụng khi muốn chuyển sang context với thread khác như sau
 ```
 GlobalScope.launch(Dispatchers.IO) {
     // do background task
@@ -47,10 +48,19 @@ GlobalScope.launch(Dispatchers.IO) {
    }
 }
 ```
-> #### **supervisorScope {}** : khi không sử dụng SupervisorJob() nhưng muốn các coroutine thực hiện theo cơ chế job này có thể đọc thêm SupervisorJob() 
-> #### **runBlocking{}**: trong trường hợp bạn muốn coroutine chạy blocking thread (chạy tuần tự) thì dùng nó là phù hợp
-> #### **launch{}** : Tạo ra coroutine scopce block
 
+> #### supervisorScope {} 
+ + khi không sử dụng SupervisorJob() nhưng muốn các coroutine thực hiện theo cơ chế job này có thể đọc thêm SupervisorJob() 
+> #### runBlocking{} 
+ + trong trường hợp bạn muốn coroutine chạy blocking thread (chạy tuần tự) thì dùng nó là phù hợp
+> #### launch{} 
+ + Tạo ra coroutine scopce block
+
+### CoroutineName
+ + dùng đặt tên cho một Coroutine
+
+### NonCancellable
++ không thể cancel kể cả khi đã gọi method cancel coroutine
 
 ### Tổng hợp
 ![](https://github.com/trantronghien85/component_in_android/raw/master/Coroutine/Coroutines-Branch.png)
