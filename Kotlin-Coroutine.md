@@ -14,6 +14,9 @@
 + nắm giữ thông tin về lifecycle của coroutine <br>
 + lifecycle coroutine: <br>
 ![](https://raw.githubusercontent.com/trantronghien85/component_in_android/master/Coroutine/Coroutines-Lifecycle.png)
++ một số hàm của job:
+  - **cancel()**: hủy tiến trình hiện tại
+  - **join()**:  Khi gọi hàm join() này thì tiến trình phải đợi coroutine này chạy xong task của mình rồi mới chạy tiếp, rất hữu ích khi cần chạy đồng bộ với các task coroutine ở các thread khác nhau 
 
 + Có những loại job nào
 
@@ -21,12 +24,20 @@
 + Quyết định thread nào mà coroutine sẽ chạy trên đó.
   -  **Dispatchers.Main**: chạy trên main UI thread
   -  **Dispatchers.Unconfined**:  bắt đầu một coroutine trong thread được gọi, nhưng sẽ phụ thuộc thread ở suspend fun tiếp theo
-  - **Dispatchers.IO**: chạy trên background thread của thread pool. Thường được dùng khi Read, write files, Database, Networking
-  - **Dispatchers.Default**: chạy trên background thread của thread pool. Thường được dùng khi sorting a list, parse Json, DiffUtils
- -  **newSingleThreadContext("name_thread")**: chạy trên một thread do mình đặt tên
- - **newFixedThreadPoolContext(3, "name_thread")**: sử dụng 3 threads trong shared background thread pool
+  -  **Dispatchers.IO**: chạy trên background thread của thread pool. Thường được dùng khi Read, write files, Database, Networking
+  -  **Dispatchers.Default**: chạy trên background thread của thread pool. Thường được dùng khi sorting a list, parse Json, DiffUtils
+  -  **newSingleThreadContext("name_thread")**: chạy trên một thread do mình đặt tên
+  -  **newFixedThreadPoolContext(3, "name_thread")**: sử dụng 3 threads trong shared background thread pool
 
-### Một số extention
+### CoroutineExceptionHandler (xử lý lỗi trong Coroutine)
+
+
+### Một số coroutine builder extention funtion của CoroutineScope
++ **launch { }**: trả về 1 job
++ **async { }**: trả về Deferred
+
+### Một số coroutine builder GlobalScope
+
 
 ### Tổng hợp
 ![](https://github.com/trantronghien85/component_in_android/raw/master/Coroutine/Coroutines-Branch.png)
