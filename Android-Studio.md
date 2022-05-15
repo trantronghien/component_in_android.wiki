@@ -13,7 +13,7 @@
 ### Group
 + ( … ): Group các ký tự regex đại diện cho một group
 + $n: ex: $1 đại diện cho group đã được tìm kiếm
-ex: tìm kiếm vs regex: \stitle="(.*)?"\s*(/>*) -> (.*)? = $1 và (/>*)  = $2
+ex: tìm kiếm vs regex: \stitle="(.*)?"\s*(/>*) -> `(.*)? = $1` và `(/>*)  = $2`
 
 ***
 
