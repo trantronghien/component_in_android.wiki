@@ -86,6 +86,7 @@
 ### Yêu cầu:
 + file chứng chỉ cần cài đặt `.cer` `đã được đổi tên theo mã băm` -> [doc-mitmproxy](https://docs.mitmproxy.org/stable/howto-install-system-trusted-ca-android/#2-rename-certificate)
 + cài đặt biến môi trường android `adb `và có `platform-tools`
++ tạo emulator **không có chplay** nếu không sẽ không root được
 Chú ý:
 + Đường dẫn adb:
  > + linux: `/home/<your_user_name>/Android/Sdk/platform-tools/adb`
