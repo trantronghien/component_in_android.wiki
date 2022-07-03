@@ -82,9 +82,9 @@
 ### mở phần mềm proxy lắng nghe gói tin
 
 # Cài đặt System CA Certificate trên Android Emulator
-
++ Hướng dẫn cho mitmproxy, sau khi cài mitmproxy mở cmd 
 ### Yêu cầu:
-+ file chứng chỉ cần cài đặt `.cer` `đã được đổi tên theo mã băm` -> [doc](https://docs.mitmproxy.org/stable/howto-install-system-trusted-ca-android/#2-rename-certificate)
++ file chứng chỉ cần cài đặt `.cer` `đã được đổi tên theo mã băm` -> [doc-mitmproxy](https://docs.mitmproxy.org/stable/howto-install-system-trusted-ca-android/#2-rename-certificate)
 + cài đặt biến môi trường android `adb `và có `platform-tools`
 Chú ý:
 + Đường dẫn adb:
