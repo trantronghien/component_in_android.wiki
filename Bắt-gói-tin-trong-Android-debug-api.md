@@ -91,6 +91,10 @@ B1: khi cài proxy vào trang mitm.it --> cài đặt chứng chỉ người dù
 Từ bước dưới trở đi chúng ta đã có file hash.0 như yêu cầu
 B2: move /data/misc/user/0/cacerts-added/<hash>.0 vào /system/etc/security/cacerts/ lệnh mv hash.0 /system/etc/security/cacerts/
 B3: cấp quyền như hướng dẫn bên dưới
+
+====== CÁCH 2 =====
+b1: openssl x509 -inform PEM -subject_hash_old -in mitmproxy-ca-cert.cer sau khi sử dụng lệnh sẽ thấy mã hash trên cùng gồm 8 chữ số
+b2: đổi tên file: mitmproxy-ca-cert.cer -> c8750f0d.0
 ```
 
 + cài đặt biến môi trường android `adb `và có `platform-tools`
