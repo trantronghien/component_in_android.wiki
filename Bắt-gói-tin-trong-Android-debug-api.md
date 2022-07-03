@@ -85,6 +85,14 @@
 + Hướng dẫn cho mitmproxy, sau khi cài mitmproxy mở cmd 
 ### Yêu cầu:
 + file chứng chỉ cần cài đặt `.cer` `đã được đổi tên theo mã băm` -> [doc-mitmproxy](https://docs.mitmproxy.org/stable/howto-install-system-trusted-ca-android/#2-rename-certificate)
+  + Trick để tạo ra file hash.0 cho android:
+```
+B1: khi cài proxy vào trang mitm.it --> cài đặt chứng chỉ người dùng CA user cho thiết bị lúc này hệ thống sẽ gen ra file <hash>.0 ở đường dẫn /data/misc/user/0/cacerts-added
+Từ bước dưới trở đi chúng ta đã có file hash.0 như yêu cầu
+B2: move /data/misc/user/0/cacerts-added/<hash>.0 vào /system/etc/security/cacerts/ lệnh mv hash.0 /system/etc/security/cacerts/
+B3: cấp quyền như hướng dẫn bên dưới
+```
+
 + cài đặt biến môi trường android `adb `và có `platform-tools`
 + tạo emulator **không có chplay** nếu không sẽ không root được
 Chú ý:
