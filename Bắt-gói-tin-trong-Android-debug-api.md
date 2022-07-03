@@ -103,3 +103,4 @@ perform remount of partitions as read-write: `adb remount`. (If adb tells you th
 + push your renamed certificate from step 2: `adb push <path_to_certificate> /system/etc/security/cacerts`
 + set certificate permissions: `adb shell chmod 664 /system/etc/security/cacerts/<name_of_pushed_certificate>`
 + reboot device: `adb reboot`
++ **Lưu ý**: khi gặp lỗi `Read-only file system` thì sử dụng lệnh `adb root` sau đó là `adb remount` 
