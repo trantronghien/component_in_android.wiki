@@ -69,7 +69,7 @@ jscode = open(scriptFile).read()
 
 # process package name attach and connect by usb
 device = frida.get_usb_device()
-process = device.attach('rad.fpt.opennet')  
+process = device.attach('com.example.myapp')  
 script = process.create_script(jscode)
 script.on('message', on_message)
 print('[*] Running CTF')
