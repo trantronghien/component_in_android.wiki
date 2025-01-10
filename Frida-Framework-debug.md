@@ -20,7 +20,7 @@
 
 ### **Các bước thực hiện**:
  - Download: Tìm kiếm đúng với từ **frida-gadget** theo kiến trúc của máy android và giải nén và rename `libfrida-gadget.so`
- - Decode [tham khảo](https://github.com/trantronghien/component_in_android/wiki/Reverse-%E1%BB%A9ng-d%E1%BB%A5ng-android)
+ - Decode [tham khảo](https://github.com/trantronghien/component_in_android/wiki/Reversing-%E1%BB%A9ng-d%E1%BB%A5ng-android#decode)
  - inject vào file apk copy vào folder <folder_decode>/lib/<kiến trúc của máy>/libfrida-gadget.so sau đó load file `libfrida-gadget.so` bằng cách sửa file `.smali` chúng ta phải xác định rằng activity nào được chạy đầu tiên ví ở đây là LoginActivity
  ```
 .method constructor <init>(Lcom/some/packet/activity/LoginActivity;)V
