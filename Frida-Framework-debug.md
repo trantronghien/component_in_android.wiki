@@ -1,26 +1,27 @@
 # Frida Framework
 + Frida là một framework giúp bạn thực thi (hooking) đoạn mã vào một ứng dụng đang được cài trên thiết bị, giúp bạn có thể nắm được các luồng hoạt động của ứng dụng làm cho việc pentest trở nên dễ dàng hơn rất nhiều.
 
-## Cách thức hoạt động
+# Cách thức hoạt động
 ![](https://github.com/trantronghien/component_in_android/blob/master/frida_src/frida-working.jpg?raw=true)
 
-## Cài đặt frida trên PC:
+# Cài đặt frida trên PC:
   + B1: cài đặt python
-  + B2: cài đặt frida với lệnh: `python -m pip install Frida python -m pip install objection python -m pip install frida-tools`
+  + B2: cài đặt frida với lệnh: `pip install Frida`, `pip install objection`, `pip install frida-tools`
 
-## Cài đặt frida trên Android:
+# Cài đặt frida trên Android:
 + kiểm tra kiến trúc thiết bị để download frida-server  [link download](https://github.com/frida/frida/releases)
   + cách kiểm tra kiến trúc cpu trên thiết bị để download đúng phiên bản frida. `adb shell getprop ro.product.cpu.abi`
 
-### Cài trên thiết bị Non Root 
+## Cài trên thiết bị Non Root 
 + trên thiết bị không root thì chúng ta chỉ có cách inject `frida-gadget` vào ứng dụng cần debug sau đó khởi chạy ứng dụng và lúc này server-frida chỉ khởi chạy và hoạt động độc lập trên ứng dụng cần debug.
 
-+ flow thực hiện:
+### **Flow thực hiện**:
 ![](https://github.com/trantronghien/component_in_android/blob/master/frida_src/injection-frida-gadget-apk.png)
-+ các bước thực hiện:
- + Download: Tìm kiếm đúng với từ `frida-gadget` theo kiến trúc của máy android và giải nén và rename `libfrida-gadget.so`
- + Decode [tham khảo](https://github.com/trantronghien/component_in_android/wiki/Reverse-%E1%BB%A9ng-d%E1%BB%A5ng-android)
- + inject vào file apk copy vào folder <folder_decode>/lib/<kiến trúc của máy>/libfrida-gadget.so sau đó load file `libfrida-gadget.so` bằng cách sửa file `.smali` chúng ta phải xác định rằng activity nào được chạy đầu tiên ví ở đây là LoginActivity
+
+### **Các bước thực hiện**:
+ - Download: Tìm kiếm đúng với từ **frida-gadget** theo kiến trúc của máy android và giải nén và rename `libfrida-gadget.so`
+ - Decode [tham khảo](https://github.com/trantronghien/component_in_android/wiki/Reverse-%E1%BB%A9ng-d%E1%BB%A5ng-android)
+ - inject vào file apk copy vào folder <folder_decode>/lib/<kiến trúc của máy>/libfrida-gadget.so sau đó load file `libfrida-gadget.so` bằng cách sửa file `.smali` chúng ta phải xác định rằng activity nào được chạy đầu tiên ví ở đây là LoginActivity
  ```
 .method constructor <init>(Lcom/some/packet/activity/LoginActivity;)V
     .locals 0
@@ -41,15 +42,15 @@ frida-ls-devices   --> check frida-server đã start chưa và kiểm tra device
 frida-trace -i "open" -U -f <package_name_app_start_frida>  --> tracking open 
 frida -U -f <package_name_app_start_frida>   ---> Với thông số -U là kết nối USB
 ```
-### Cài trên thiết bị Android Root
-+ download Frida Server -> [https://github.com/frida/frida/releases](link). Tìm kiếm đúng với từ `frida-server` theo kiến trúc của máy android download về PC
+## Cài trên thiết bị Android Root
++ download Frida Server -> [https://github.com/frida/frida/releases](link). Tìm kiếm đúng với từ **frida-server** theo kiến trúc của máy android download về PC
 + giải nén file download sửa lại tên `frida-server`
 + copy vào android `adb push frida-server /data/local/tmp`
 + cấp quyền: adb shell chmod 777 /data/local/tmp/frida-server
 + start server-frida: adb shell /data/local/tmp/frida-server &
 + check trên PC kiểm tra proccess running: frida-ps -U
 
-### hooking frida code từ client (PC)
+# hooking frida code từ client (PC)
 + inject debug code vào frida-server tôi sử dụng 1 file python loader tạo 1 file `loader.py` -> load và exec file `script.js`
 ```
 import frida, sys
@@ -94,5 +95,5 @@ Java.perform(function () {
 
 ![](https://github.com/trantronghien/component_in_android/blob/master/frida_src/frida-example-cmd.jpg?raw=true)
 
-## Một số toolkit trong frida
+# Một số toolkit trong frida
 ![](https://github.com/trantronghien/component_in_android/blob/master/frida_src/frida-toolkit.jpg)
