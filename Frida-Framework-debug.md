@@ -20,7 +20,7 @@
 
 ### **Các bước thực hiện**:
  - Download: Tìm kiếm đúng với từ **frida-gadget** theo kiến trúc của máy android và giải nén và rename `libfrida-gadget.so`
- - Decode [tham khảo](https://github.com/trantronghien/component_in_android/wiki/Reversing-%E1%BB%A9ng-d%E1%BB%A5ng-android#decode)
+ - Decode [tham khảo](https://github.com/trantronghien/component_in_android/wiki/Reverse-%E1%BB%A9ng-d%E1%BB%A5ng-android)
  - inject vào file apk copy vào folder <folder_decode>/lib/<kiến trúc của máy>/libfrida-gadget.so sau đó load file `libfrida-gadget.so` bằng cách sửa file `.smali` chúng ta phải xác định rằng activity nào được chạy đầu tiên ví ở đây là LoginActivity
  ```
 .method constructor <init>(Lcom/some/packet/activity/LoginActivity;)V
@@ -46,9 +46,23 @@ frida -U -f <package_name_app_start_frida>   ---> Với thông số -U là kết
 + download Frida Server -> [https://github.com/frida/frida/releases](link). Tìm kiếm đúng với từ **frida-server** theo kiến trúc của máy android download về PC
 + giải nén file download sửa lại tên `frida-server`
 + copy vào android `adb push frida-server /data/local/tmp`
-+ cấp quyền: adb shell chmod 777 /data/local/tmp/frida-server
-+ start server-frida: adb shell /data/local/tmp/frida-server &
-+ check trên PC kiểm tra proccess running: frida-ps -U
++ cấp quyền: `adb shell chmod 777 /data/local/tmp/frida-server`
++ start server-frida: `adb shell -> su -> /data/local/tmp/frida-server &`
++ check trên PC kiểm tra proccess running: `frida-ps -U`
++ kiểm tra frida-server đã được start trên android chưa `netstat -tunlp`
+![](https://github.com/trantronghien/component_in_android/blob/master/frida_src/net-frida.png)
+__
++ Tắt **frida-server**: `adb shell su ->  kill -9 {PID}`
+
+## Một số lỗi có thể gặp phải
+### Unable to load SELinux policy from the kernel: Failed to open file
++ SELinux bị vô hiệu hóa hoặc không thể truy cập trên thiết bị
++ khắc phục: tắt SELinux để có thể thực thi các lệnh
+```
+adb shell getenforce --> kt nếu là Enforcing là đang được kích hoạt, Permissive là bị tắt
+adb shell su setenforce 0 --> disable SELinux
+```
+
 
 # hooking frida code từ client (PC)
 + inject debug code vào frida-server tôi sử dụng 1 file python loader tạo 1 file `loader.py` -> load và exec file `script.js`
@@ -69,7 +83,7 @@ jscode = open(scriptFile).read()
 
 # process package name attach and connect by usb
 device = frida.get_usb_device()
-process = device.attach('com.example.myapp')  
+process = device.attach('rad.fpt.opennet')  
 script = process.create_script(jscode)
 script.on('message', on_message)
 print('[*] Running CTF')
