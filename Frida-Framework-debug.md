@@ -63,6 +63,7 @@ adb shell getenforce --> kt nếu là Enforcing là đang được kích hoạt,
 adb shell su setenforce 0 --> disable SELinux
 ```
 
++ lỗi dừng "Waiting For Debugger" khắc phục: `adb shell am clear-debug-app`
 
 # hooking frida code từ client (PC)
 + inject debug code vào frida-server tôi sử dụng 1 file python loader tạo 1 file `loader.py` -> load và exec file `script.js`
