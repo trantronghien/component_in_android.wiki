@@ -5,6 +5,21 @@
 + 3. mở ứng dụng từ trang web, email, sms, ...
 + 4. mở ứng dụng khác từ ứng dụng hiện tại
 
+# cấu trúc Link
++ **format**: `<scheme>://<host>[<path>][?<query>]`
++ ví dụ 1: `com.example://oauth2redirect/callback?code=1234`
+  - giải thích:
+  - Scheme → com.example
+  - Host → oauth2redirect
+  - Path → /callback
+  - Query params → ?code=1234
+
++ ví dụ 2: `com.example:/anything`
+  - Scheme → com.example
+  - Host → null
+  - Path → /anything
+
+
 # ví dụ: request app --> trình duyệt
 ```
 Bước 1: Cấu hình Custom URL Scheme cho App
